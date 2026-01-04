@@ -29,6 +29,7 @@ RoleConfigs::RoleConfigs() {
   });
 };
 
+
 const RoleStats& RoleConfigs::getStats(int roleIndex) const {
   return configs[roleIndex];
 };

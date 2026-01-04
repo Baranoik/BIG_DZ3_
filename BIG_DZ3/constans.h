@@ -1,9 +1,14 @@
 #ifndef CONSTANS_H_
 #define CONSTANS_H_
 
+#define OUTPUT_WIDTH 36
 
-
+#define LENGHT_OF_MAX_PLAER_GOLD_STR 5
+#define LENGHT_OF_MAX_HERO_INT_STR 3
+#define SQUAD_SIZE 4
+#define ROLE_LENGH 7
 #define ARR_LENGH_OF_NAME_PARTS 10
+#define NAME_LENGH 15
 
 #define BASE_DMG 2
 #define BASE_HP 15

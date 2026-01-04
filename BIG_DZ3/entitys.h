@@ -14,6 +14,8 @@ extern std::default_random_engine gen;
 
 class Hero;
 
+//                                                 ==========================================================
+
 /*
                                                    SinglTone структура харнения данных о героях <имя, уровень>
                                                    подключена к классу Hero
@@ -26,7 +28,9 @@ struct Hero_lv_base{
  private:
 
   static Hero_lv_base* instance;
+
   std::vector<std::pair<std::string, int>> base;
+  
   int average_lv;
 
 //                                                 сразу задает авглв 
@@ -55,6 +59,9 @@ int get_avglv();
 };
 
 #define BASE Hero_lv_base::get_instance()
+
+
+//                                                 ==========================================================
 
 //                                                 виртуальный класс под всех сущест
 class Entity{
@@ -97,75 +104,7 @@ class Entity{
 
 
 
-//                                                 список всех ролей
-//                                                 !!! задумка использовать это как аргумант функции действий в боевке
-enum ROLE{
-/*
-                                                   Воин
-                                                   BASE_ARMOR 2
-                                                   ARMOR_MULTYPLAER 2                                                   
-                                                   BASE_HP 3
-                                                   HPBAR_MULTYPLAER 2
-                                                   BASE_MANA 1
-                                                   MANA_MULTYPLAER 1
-                                                   DMG_MULTYPLAER 1.5
-                                                   
-                                                   "Прикрытие"
-                                                   Защищает 1 + (уровень / 2) случайных союзников.
-                                                   Союзники переходят в статус, аналогичный действию “Защищаться”.
-                                                   Бонус защиты: +50% + (5% * уровень)
-                                                   Стоимость: 10 + (2 * уровень) MP
-*/  
-  WARIOR = 0,
-/*
-                                                   Маг
-                                                   BASE_ARMOR 0
-                                                   ARMOR_MULTYPLAER 1                                                   
-                                                   BASE_HP 1
-                                                   HPBAR_MULTYPLAER 1
-                                                   BASE_MANA 2
-                                                   MANA_MULTYPLAER 5
-                                                   DMG_MULTYPLAER 1.5
-                                                   
-                                                   "Огненный шар"
-                                                   Урон: (150% + 10% * уровень) от атаки двум случайным врагам
-                                                   Стоимость: 15 + (3 * уровень) MP                                              
-                                                 
-*/  
-  WARLOK = 1,
-/*
-                                                   Лучник
-                                                   BASE_ARMOR 2
-                                                   ARMOR_MULTYPLAER 1                                                   
-                                                   BASE_HP 2
-                                                   HPBAR_MULTYPLAER 1
-                                                   BASE_MANA 3
-                                                   MANA_MULTYPLAER 1
-                                                   DMG_MULTYPLAER 3.0
-                                                   
-                                                   "Выстрел Гадюки"
-                                                   Урон: (120% + 8% * уровень) атаки выбранному врагу
-                                                   Восстанавливает 10 + (3 * уровень) MP случайному союзнику
-                                                   Стоимость: 12 + (2 * уровень) MP                        
-*/
-  RANGER = 2,
-/*
-                                                   Жрец
-                                                   BASE_ARMOR 1
-                                                   ARMOR_MULTYPLAER 1                                                   
-                                                   BASE_HP 1
-                                                   HPBAR_MULTYPLAER 2
-                                                   BASE_MANA 4
-                                                   MANA_MULTYPLAER 2
-                                                   DMG_MULTYPLAER 1.0
-                                                   
-                                                   "Лечение"
-                                                   Восстанавливает 30 + (8 * уровень) HP случайному раненому союзнику
-                                                   Если все здоровы: 15 + (4 * уровень) HP себе
-                                                   Стоимость: 20 + (3 * уровень) MP            
-*/
-  CLERIK = 3,
-};
+//                                                 ==========================================================
 
 //                                                 класс для героев
 class Hero : public Entity{
@@ -180,12 +119,15 @@ class Hero : public Entity{
   int level = 1;  
 
   static RoleConfigs role_configs;
-    
+
+//                                                 устанавливает базовые статы (уже зависит от роли)
   void apply_base_stats();
+
+//                                                 добавляет статы (уже зависит от роли)
   void apply_growth_stats();
     
  public:
-
+ 
   static const RoleStats& get_role_stats(ROLE role);
 
 //                                                 just getter
@@ -205,13 +147,16 @@ class Hero : public Entity{
 //                                                 учитывает роли и взависимости от роли
 //                                                 у статов свои приросты (смотри constans.h)
   void lv_up(bool);
+
 //                                                 случайно генерируется
 //                                                 сразу добовлятся в Hero_lv_base
   Hero();
+
 //                                                 нужен для корректной работы Hero_lv_base
   ~Hero();
 };
 
+//                                                 ==========================================================
 
 //                                                 первая часть в генерации имени
 extern std::string prefix[ARR_LENGH_OF_NAME_PARTS];

@@ -31,11 +31,12 @@ std::string generate_random_name() {
     std::uniform_int_distribution<int> dist(0, ARR_LENGH_OF_NAME_PARTS - 1);
     std::string ans = prefix[dist(gen)] + core[dist(gen)] + suffix[dist(gen)];
     if (!BASE.in(ans)){
-        ans.resize(12, ' ');
+        ans.resize(NAME_LENGH, ' ');
         return ans;
     }
   }
 };
+
 
 
 //=================================================
@@ -51,19 +52,31 @@ ROLE Hero::get_role(){return role;};
 int Hero::get_level(){return level;};
 
 std::string Hero::get_str_role(){
-
+  std::string ans;
   switch (role)
   {
   case WARIOR:
-    return "Warrior";
+    ans = "Warrior";
+    break;
   case WARLOK:
-    return "Warlock";
+    ans = "Warlock";
+    break;
   case RANGER:
-    return "Ranger";
+    ans = "Ranger";
+    break;
   case CLERIK:
-    return "Cleric";
+    ans = "Cleric";
+    break;
+  default:
+    ans = "ERROR  - NON VALID ROLE";
+    break;
   }
-  return "ERROR  - NON VALID ROLE";
+
+  if (ans == "ERROR  - NON VALID ROLE"){return ans;}
+  else{
+    ans.resize(ROLE_LENGH, ' ');
+    return ans;
+  }
 };
 
 void Hero::apply_base_stats() {
@@ -179,7 +192,7 @@ Hero_lv_base& Hero_lv_base::get_instance() {
 
 //=================================================
 //                                            tests
-
+/*
 int main(){
   Hero sss;
   sss.lv_up(0);
@@ -187,8 +200,10 @@ int main(){
   ssss.lv_up(0);
   ssss.lv_up(0);
   Hero s;
+  Hero s2;
   std::cout<< sss.get_name() << "\t"<< sss.get_str_role() << "\tlv- " << sss.get_level() <<"\n"
   << ssss.get_name() << "\t"<< ssss.get_str_role() << "\tlv- " << ssss.get_level() <<"\n"
   << s.get_name() << "\t"<< s.get_str_role() << "\tlv- " << s.get_level() << "\n"
   << BASE.size() << "\n";
 };
+*/
