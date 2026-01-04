@@ -5,6 +5,7 @@
 #include<vector>
 #include<random>
 #include"constans.h"
+#include"config.h"
 
 extern std::random_device rd;
 extern std::default_random_engine gen;
@@ -96,6 +97,76 @@ class Entity{
 
 
 
+//                                                 список всех ролей
+//                                                 !!! задумка использовать это как аргумант функции действий в боевке
+enum ROLE{
+/*
+                                                   Воин
+                                                   BASE_ARMOR 2
+                                                   ARMOR_MULTYPLAER 2                                                   
+                                                   BASE_HP 3
+                                                   HPBAR_MULTYPLAER 2
+                                                   BASE_MANA 1
+                                                   MANA_MULTYPLAER 1
+                                                   DMG_MULTYPLAER 1.5
+                                                   
+                                                   "Прикрытие"
+                                                   Защищает 1 + (уровень / 2) случайных союзников.
+                                                   Союзники переходят в статус, аналогичный действию “Защищаться”.
+                                                   Бонус защиты: +50% + (5% * уровень)
+                                                   Стоимость: 10 + (2 * уровень) MP
+*/  
+  WARIOR = 0,
+/*
+                                                   Маг
+                                                   BASE_ARMOR 0
+                                                   ARMOR_MULTYPLAER 1                                                   
+                                                   BASE_HP 1
+                                                   HPBAR_MULTYPLAER 1
+                                                   BASE_MANA 2
+                                                   MANA_MULTYPLAER 5
+                                                   DMG_MULTYPLAER 1.5
+                                                   
+                                                   "Огненный шар"
+                                                   Урон: (150% + 10% * уровень) от атаки двум случайным врагам
+                                                   Стоимость: 15 + (3 * уровень) MP                                              
+                                                 
+*/  
+  WARLOK = 1,
+/*
+                                                   Лучник
+                                                   BASE_ARMOR 2
+                                                   ARMOR_MULTYPLAER 1                                                   
+                                                   BASE_HP 2
+                                                   HPBAR_MULTYPLAER 1
+                                                   BASE_MANA 3
+                                                   MANA_MULTYPLAER 1
+                                                   DMG_MULTYPLAER 3.0
+                                                   
+                                                   "Выстрел Гадюки"
+                                                   Урон: (120% + 8% * уровень) атаки выбранному врагу
+                                                   Восстанавливает 10 + (3 * уровень) MP случайному союзнику
+                                                   Стоимость: 12 + (2 * уровень) MP                        
+*/
+  RANGER = 2,
+/*
+                                                   Жрец
+                                                   BASE_ARMOR 1
+                                                   ARMOR_MULTYPLAER 1                                                   
+                                                   BASE_HP 1
+                                                   HPBAR_MULTYPLAER 2
+                                                   BASE_MANA 4
+                                                   MANA_MULTYPLAER 2
+                                                   DMG_MULTYPLAER 1.0
+                                                   
+                                                   "Лечение"
+                                                   Восстанавливает 30 + (8 * уровень) HP случайному раненому союзнику
+                                                   Если все здоровы: 15 + (4 * уровень) HP себе
+                                                   Стоимость: 20 + (3 * уровень) MP            
+*/
+  CLERIK = 3,
+};
+
 //                                                 класс для героев
 class Hero : public Entity{
 
@@ -108,7 +179,15 @@ class Hero : public Entity{
 //                                                 все перснажи минимум первого уровня 
   int level = 1;  
 
+  static RoleConfigs role_configs;
+    
+  void apply_base_stats();
+  void apply_growth_stats();
+    
  public:
+
+  static const RoleStats& get_role_stats(ROLE role);
+
 //                                                 just getter
   std::string get_name();
 //                                                 just getter
@@ -132,77 +211,6 @@ class Hero : public Entity{
 //                                                 нужен для корректной работы Hero_lv_base
   ~Hero();
 };
-
-//                                                 список всех ролей
-//                                                 !!! задумка использовать это как аргумант функции действий в боевке
-enum ROLE{
-/*
-                                                   Воин
-                                                   BASE_ARMOR 2
-                                                   ARMOR_MULTYPLAER 2                                                   
-                                                   BASE_HP 3
-                                                   HPBAR_MULTYPLAER 2
-                                                   BASE_MANA 1
-                                                   MANA_MULTYPLAER 1
-                                                   DMG_MULTYPLAER 1.5
-                                                   
-                                                   "Прикрытие"
-                                                   Защищает 1 + (уровень / 2) случайных союзников.
-                                                   Союзники переходят в статус, аналогичный действию “Защищаться”.
-                                                   Бонус защиты: +50% + (5% * уровень)
-                                                   Стоимость: 10 + (2 * уровень) MP
-*/  
-  WARIOR = 1,
-/*
-                                                   Маг
-                                                   BASE_ARMOR 0
-                                                   ARMOR_MULTYPLAER 1                                                   
-                                                   BASE_HP 1
-                                                   HPBAR_MULTYPLAER 1
-                                                   BASE_MANA 2
-                                                   MANA_MULTYPLAER 5
-                                                   DMG_MULTYPLAER 1.5
-                                                   
-                                                   "Огненный шар"
-                                                   Урон: (150% + 10% * уровень) от атаки двум случайным врагам
-                                                   Стоимость: 15 + (3 * уровень) MP                                              
-                                                 
-*/  
-  WARLOK = 2,
-/*
-                                                   Лучник
-                                                   BASE_ARMOR 2
-                                                   ARMOR_MULTYPLAER 1                                                   
-                                                   BASE_HP 2
-                                                   HPBAR_MULTYPLAER 1
-                                                   BASE_MANA 3
-                                                   MANA_MULTYPLAER 1
-                                                   DMG_MULTYPLAER 3.0
-                                                   
-                                                   "Выстрел Гадюки"
-                                                   Урон: (120% + 8% * уровень) атаки выбранному врагу
-                                                   Восстанавливает 10 + (3 * уровень) MP случайному союзнику
-                                                   Стоимость: 12 + (2 * уровень) MP                        
-*/
-  RANGER = 3,
-/*
-                                                   Жрец
-                                                   BASE_ARMOR 1
-                                                   ARMOR_MULTYPLAER 1                                                   
-                                                   BASE_HP 1
-                                                   HPBAR_MULTYPLAER 2
-                                                   BASE_MANA 4
-                                                   MANA_MULTYPLAER 2
-                                                   DMG_MULTYPLAER 1.0
-                                                   
-                                                   "Лечение"
-                                                   Восстанавливает 30 + (8 * уровень) HP случайному раненому союзнику
-                                                   Если все здоровы: 15 + (4 * уровень) HP себе
-                                                   Стоимость: 20 + (3 * уровень) MP            
-*/
-  CLERIK = 4,
-};
-
 
 
 //                                                 первая часть в генерации имени

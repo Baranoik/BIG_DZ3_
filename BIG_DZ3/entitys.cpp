@@ -3,6 +3,8 @@
 std::random_device rd;
 std::default_random_engine gen(rd());
 
+RoleConfigs Hero::role_configs;
+
 //=================================================
 //                                           Entity
 
@@ -39,11 +41,17 @@ std::string generate_random_name() {
 //=================================================
 //                                             Hero
 
+
+const RoleStats& Hero::get_role_stats(ROLE role) {return role_configs.getStats(static_cast<int>(role));};
+
 std::string Hero::get_name(){return name;};
+
 ROLE Hero::get_role(){return role;};
+
 int Hero::get_level(){return level;};
+
 std::string Hero::get_str_role(){
-  
+
   switch (role)
   {
   case WARIOR:
@@ -58,85 +66,50 @@ std::string Hero::get_str_role(){
   return "ERROR  - NON VALID ROLE";
 };
 
+void Hero::apply_base_stats() {
+  const RoleStats& stats = get_role_stats(role);
+  
+  armor = stats.base.armor;
+  max_hp = BASE_HP * stats.base.hp_multiplier;
+  max_mana = BASE_MANA * stats.base.mana_multiplier;
+  damage = BASE_DMG * stats.base.damage_multiplier;
+};
+
+void Hero::apply_growth_stats() {
+  const RoleStats& stats = get_role_stats(role);
+  
+  armor += stats.growth.armor_growth;
+  max_hp += stats.growth.hp_growth;
+  max_mana += stats.growth.mana_growth;
+  damage += stats.growth.damage_growth;
+};
+
 void Hero::lv_up(bool incialization){
   level+=1;
-
-  switch (role){
-  case WARIOR:
-
-    armor += WARIOR_ARMOR_MULTYPLAER;
-    max_hp += WARIOR_HPBAR_MULTYPLAER;
-    max_mana += WARIOR_MANA_MULTYPLAER;
-    damage += WARIOR_DMG_MULTYPLAER;
-    break;
-  case WARLOK:
-
-    armor += WARLOK_ARMOR_MULTYPLAER;
-    max_hp += WARLOK_HPBAR_MULTYPLAER;
-    max_mana += WARLOK_MANA_MULTYPLAER;
-    damage += WARLOK_DMG_MULTYPLAER;
-    break;
-  case RANGER:
-
-    armor += RANGER_ARMOR_MULTYPLAER;
-    max_hp += RANGER_HPBAR_MULTYPLAER;
-    max_mana += RANGER_MANA_MULTYPLAER;
-    damage += RANGER_DMG_MULTYPLAER;
-    break;
-  case CLERIK:
-
-    armor += CLERIK_ARMOR_MULTYPLAER;
-    max_hp += CLERIK_HPBAR_MULTYPLAER;
-    max_mana += CLERIK_MANA_MULTYPLAER;
-    damage += CLERIK_DMG_MULTYPLAER;
-    break;
-  }
+  apply_growth_stats();
+  
   if(!incialization){BASE.edit(*this);}
   pure_heal();
 };
 
 Hero::Hero(){
-  std::uniform_int_distribution<int> rand_role(1, ROLE_COUNT);
+  std::uniform_int_distribution<int> rand_role(0, role_configs.getRoleCount() - 1);
 
   name = generate_random_name();
-  role = ROLE(rand_role(gen));
-
-  damage = BASE_DMG;
-    switch (role){
-  case WARIOR: 
-    armor = WARIOR_BASE_ARMOR;
-    max_hp = BASE_HP * WARIOR_BASE_HP;
-    max_mana = BASE_MANA * WARIOR_BASE_MANA;
-    damage *= WARIOR_DMG_MULTYPLAER;
-    break;
-  case WARLOK:
-    armor = WARLOK_BASE_ARMOR;
-    max_hp = BASE_HP * WARLOK_BASE_HP;
-    max_mana = BASE_MANA * WARLOK_BASE_MANA;
-    damage *= WARLOK_DMG_MULTYPLAER;
-    break;
-  case RANGER:
-    armor = RANGER_BASE_ARMOR;
-    max_hp = BASE_HP * RANGER_BASE_HP;
-    max_mana = BASE_MANA * RANGER_BASE_MANA;
-    damage *= RANGER_DMG_MULTYPLAER;
-    break;
-  case CLERIK:
-    armor = CLERIK_BASE_ARMOR;
-    max_hp = BASE_HP * CLERIK_BASE_HP;
-    max_mana = BASE_MANA * CLERIK_BASE_MANA;
-    damage *= CLERIK_DMG_MULTYPLAER;
-    break;
-  }
+  role = static_cast<ROLE>(rand_role(gen));
   
-  BASE.add(*this);
+  // Инициализация характеристик
+  apply_base_stats();
+  
+  curent_hp = max_hp;
+  curent_mana = max_mana;
   
   while(level < BASE.get_avglv()){
     lv_up(1);
   }
 
   pure_heal();
-  BASE.edit(*this);
+  BASE.add(*this);
 };
 
 Hero::~Hero(){
@@ -206,7 +179,7 @@ Hero_lv_base& Hero_lv_base::get_instance() {
 
 //=================================================
 //                                            tests
-/*
+
 int main(){
   Hero sss;
   sss.lv_up(0);
@@ -219,4 +192,3 @@ int main(){
   << s.get_name() << "\t"<< s.get_str_role() << "\tlv- " << s.get_level() << "\n"
   << BASE.size() << "\n";
 };
-*/
