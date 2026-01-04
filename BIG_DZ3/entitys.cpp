@@ -1,17 +1,10 @@
-#include<iostream>
-#include<vector>
-#include<random>
-#include"constans.h"
-#include"constans.h"
 #include"entitys.h"
-
 
 std::random_device rd;
 std::default_random_engine gen(rd());
 
-Hero_lv_base BASE;
-
 //=================================================
+//                                           Entity
 
 int Entity::get_armor(){return armor;};
 int Entity::get_max_hp(){return max_hp;};
@@ -25,7 +18,7 @@ void Entity::pure_heal(){
 }
 
 //=================================================
-
+//                             generate_random_name
 
 std::string prefix[ARR_LENGH_OF_NAME_PARTS] {"Al", "Ed", "Wil", "Rob", "Har", "Jon", "Rich", "Geoff", "Hen", "Thom"};
 std::string core[ARR_LENGH_OF_NAME_PARTS] {"bert", "ward", "liam", "ard", "old", "son", "mond", "frey", "ry", "mas"};
@@ -44,6 +37,7 @@ std::string generate_random_name() {
 
 
 //=================================================
+//                                             Hero
 
 std::string Hero::get_name(){return name;};
 ROLE Hero::get_role(){return role;};
@@ -101,10 +95,6 @@ void Hero::lv_up(bool incialization){
   pure_heal();
 };
 
-Hero::~Hero(){
-    BASE.del(get_name());
-}
-
 Hero::Hero(){
   std::uniform_int_distribution<int> rand_role(1, ROLE_COUNT);
 
@@ -149,8 +139,12 @@ Hero::Hero(){
   BASE.edit(*this);
 };
 
-//=================================================
+Hero::~Hero(){
+  BASE.del(get_name());
+}
 
+//=================================================
+//                                     Hero_lv_base
 
 int Hero_lv_base::get_avglv() {return average_lv;};
 
@@ -203,10 +197,16 @@ int Hero_lv_base::size(){
 
 Hero_lv_base::Hero_lv_base(){
   average_lv = 1;
-}
+};
 
+Hero_lv_base& Hero_lv_base::get_instance() {
+  static Hero_lv_base instance;
+  return instance;
+};
+
+//=================================================
+//                                            tests
 /*
-tests
 int main(){
   Hero sss;
   sss.lv_up(0);

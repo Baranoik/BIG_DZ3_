@@ -1,9 +1,20 @@
-//
+#ifndef ENTITYS_H_
+#define ENTITYS_H_
+
+#include<iostream>
+#include<vector>
+#include<random>
+#include"constans.h"
+
+extern std::random_device rd;
+extern std::default_random_engine gen;
+
+//                                                 исключительно ради коректной работы
 
 class Hero;
 
 /*
-                                                   структура харнения данных о героях <имя, уровень>
+                                                   SinglTone структура харнения данных о героях <имя, уровень>
                                                    подключена к классу Hero
                                                    позволяет сохронять уникальность имен
                                                    и считать актульный уровень персонажей в лавке
@@ -12,10 +23,18 @@ class Hero;
 struct Hero_lv_base{
 
  private:
+
+  static Hero_lv_base* instance;
   std::vector<std::pair<std::string, int>> base;
   int average_lv;
+
+//                                                 сразу задает авглв 
+//                                                 чтоб небыло проблмемм с первыми героями пока список пуст  
+  Hero_lv_base();
  
  public:
+
+  static Hero_lv_base& get_instance();
 
 //                                                 just getter
 int get_avglv();
@@ -29,14 +48,12 @@ int get_avglv();
   void del(std::string);
 //                                                 изменения уровня в базе на случай лв апа
   void edit(Hero&);
-//                                                 возвращает рамер масива внутри
+//                                                 возвращает рамер масива
   int size();
-//                                                 сразу задает авглв 
-//                                                 чтоб небыло проблмемм с первыми героями пока список пуст  
-  Hero_lv_base();
+
 };
 
-extern Hero_lv_base BASE;
+#define BASE Hero_lv_base::get_instance()
 
 //                                                 виртуальный класс под всех сущест
 class Entity{
@@ -75,6 +92,45 @@ class Entity{
 //                                                 !! расчитываб использвать как функцию в лавке
 //                                                 !! и в боевке как скил какойнибудь (или вторую фазу)
   void pure_heal();
+};
+
+
+
+//                                                 класс для героев
+class Hero : public Entity{
+
+ private:
+//                                                 just stat
+  std::string name;
+//                                                 just stat
+  ROLE role;
+//                                                 just stat
+//                                                 все перснажи минимум первого уровня 
+  int level = 1;  
+
+ public:
+//                                                 just getter
+  std::string get_name();
+//                                                 just getter
+  ROLE get_role();
+//                                                 just getter
+  int get_level();
+//                                                 для вывода работает через ROLE
+  std::string get_str_role();
+
+//                                                 повышение уровня
+//                                                 1
+//                                                 просто пирощает статы
+//                                                 0
+//                                                 сразу меняет в Hero_lv_base  
+//                                                 учитывает роли и взависимости от роли
+//                                                 у статов свои приросты (смотри constans.h)
+  void lv_up(bool);
+//                                                 случайно генерируется
+//                                                 сразу добовлятся в Hero_lv_base
+  Hero();
+//                                                 нужен для корректной работы Hero_lv_base
+  ~Hero();
 };
 
 //                                                 список всех ролей
@@ -147,49 +203,14 @@ enum ROLE{
   CLERIK = 4,
 };
 
-//                                                 класс для героев
-class Hero : public Entity{
 
- private:
-//                                                 just stat
-  std::string name;
-//                                                 just stat
-  ROLE role;
-//                                                 just stat
-//                                                 все перснажи минимум первого уровня 
-  int level = 1;  
 
- public:
-//                                                 just getter
-  std::string get_name();
-//                                                 just getter
-  ROLE get_role();
-//                                                 just getter
-  int get_level();
-//                                                 для вывода работает через ROLE
-  std::string get_str_role();
-
-//                                                 повышение уровня
-//                                                 1
-//                                                 просто пирощает статы
-//                                                 0
-//                                                 сразу меняет в Hero_lv_base  
-//                                                 учитывает роли и взависимости от роли
-//                                                 у статов свои приросты (смотри constans.h)
-  void lv_up(bool);
-//                                                 случайно генерируется
-//                                                 сразу добовлятся в Hero_lv_base
-  Hero();
-//                                                 нужен для корректной работы Hero_lv_base
-  ~Hero();
-};
-
-extern std::random_device rd;
-extern std::default_random_engine gen;
 //                                                 первая часть в генерации имени
 extern std::string prefix[ARR_LENGH_OF_NAME_PARTS];
+
 //                                                 вторая часть в генерации имени
 extern std::string core[ARR_LENGH_OF_NAME_PARTS];
+
 //                                                 третья часть в генерации имени
 extern std::string suffix[ARR_LENGH_OF_NAME_PARTS];
 
@@ -197,3 +218,5 @@ extern std::string suffix[ARR_LENGH_OF_NAME_PARTS];
 //                                                 вне зависимости от количесва в них букв
 std::string generate_random_name();
 
+
+#endif // ENTITYS_H_
