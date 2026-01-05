@@ -19,7 +19,7 @@ void State::self_review(){
   std::cout<<"=================================="<<"\n"
            <<"Squad                  ==========="<<"\n";
 
-  std::string gold_str = std::to_string(PLAYER.gold);
+  std::string gold_str = std::to_string(PLAYER.get_gold());
   gold_str.insert(0, LENGHT_OF_MAX_PLAER_GOLD_STR - gold_str.size(),'0');
   gold_str = " " + gold_str;
   gold_str.insert(0, OUTPUT_WIDTH - (LENGHT_OF_MAX_PLAER_GOLD_STR + 3),'=');
@@ -28,45 +28,45 @@ void State::self_review(){
   std::cout<<
     "=================================="<<"\n";
 
-  for(int i = 0 ; i < SQUAD_SIZE; i++ ){
-    if (PLAYER.squad[i] != nullptr){
+  for(int i = 1 ; i <= SQUAD_SIZE; i++ ){
+    if (PLAYER.get_squad(i) != nullptr){
 
       // NAME
-      std::string name = PLAYER.squad[i]->get_name();
+      std::string name = PLAYER.get_squad(i)->get_name();
       name.resize(OUTPUT_WIDTH,'=');
       std::cout << name << "\n";
       
       // ROLE
-      std::string role_str = PLAYER.squad[i]->get_str_role();
+      std::string role_str = PLAYER.get_squad(i)->get_str_role();
       role_str.resize(OUTPUT_WIDTH,'=');
       std::cout << role_str <<"\n";
 
       // LV
-      std::string lv_str = std::to_string(PLAYER.squad[i]->get_level());
+      std::string lv_str = std::to_string(PLAYER.get_squad(i)->get_level());
       lv_str.insert(0,LENGHT_OF_MAX_HERO_INT_STR - lv_str.size(),'0');
       lv_str.resize(OUTPUT_WIDTH,'=');
       std::cout << lv_str << "\n";
 
       // HP
-      std::string hp_str = "HP: " + std::to_string(PLAYER.squad[i]->get_curent_hp()) 
-       + "/" + std::to_string(PLAYER.squad[i]->get_max_hp());
+      std::string hp_str = "HP: " + std::to_string(PLAYER.get_squad(i)->get_curent_hp()) 
+       + "/" + std::to_string(PLAYER.get_squad(i)->get_max_hp());
        hp_str.resize(OUTPUT_WIDTH, '=');
       std::cout << hp_str << "\n";
             
       // Мана
-      std::string mana_str = "Mana: " + std::to_string(PLAYER.squad[i]->get_curent_mana()) 
-      + "/" + std::to_string(PLAYER.squad[i]->get_max_mana());
+      std::string mana_str = "Mana: " + std::to_string(PLAYER.get_squad(i)->get_curent_mana()) 
+      + "/" + std::to_string(PLAYER.get_squad(i)->get_max_mana());
       mana_str.resize(OUTPUT_WIDTH, '=');
       std::cout << mana_str << "\n";
             
       // Урон
-      std::string damage_str = "DPS: " + std::to_string(PLAYER.squad[i]->get_damage());
+      std::string damage_str = "DPS: " + std::to_string(PLAYER.get_squad(i)->get_damage());
       damage_str.insert(0,LENGHT_OF_MAX_HERO_INT_STR - damage_str.size(),'0');
       damage_str.resize(OUTPUT_WIDTH, '=');
       std::cout << damage_str << "\n";
             
       // Броня
-      std::string armor_str = "ARMOR: " + std::to_string(PLAYER.squad[i]->get_armor());
+      std::string armor_str = "ARMOR: " + std::to_string(PLAYER.get_squad(i)->get_armor());
       armor_str.insert(0,LENGHT_OF_MAX_HERO_INT_STR - armor_str.size(),'0');
       armor_str.resize(OUTPUT_WIDTH, '=');
       std::cout << armor_str << "\n";
@@ -85,7 +85,6 @@ void State::self_review(){
   State::cin();
   State::menu();
 };
-
 
 
 void State::start_skrin(){
@@ -133,7 +132,7 @@ input = State::cin();
     break;
 
   default:
-    ENGRY
+    ERROR_COLOR
     State::menu();
     break;
   }
@@ -142,9 +141,9 @@ input = State::cin();
 };
 
 
-  void State::shop(){};
+void State::shop(){};
 
-  void State::quest_selection(){};
+void State::quest_selection(){};
 
 int main(){
   State::start_skrin();

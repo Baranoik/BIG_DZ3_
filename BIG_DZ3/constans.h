@@ -1,8 +1,25 @@
 #ifndef CONSTANS_H_
 #define CONSTANS_H_
 
-#define OUTPUT_WIDTH 36
 
+
+//                                                 желтый
+#define SETUP_BASE_COLOR std::cout<<"\033[33m";
+//                                                 красный
+#define ERROR_COLOR std::cout<<"\033[91m";
+//                                                 сборос к обычным настройкам
+#define ANCOLORING std::cout<<"\033[0m";
+//                                                 обработчик ошибок
+#define ERROR(txt) \
+    do { \
+        ERROR_COLOR; \
+        std::cout << "ERROR :: " << txt << std::endl; \
+        ANCOLORING; \
+        std::terminate(); \
+    } while(0)
+
+#define BASE_GOLD 200    
+#define OUTPUT_WIDTH 36
 #define LENGHT_OF_MAX_PLAER_GOLD_STR 5
 #define LENGHT_OF_MAX_HERO_INT_STR 3
 #define SQUAD_SIZE 4

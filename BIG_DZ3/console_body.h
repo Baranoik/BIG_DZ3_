@@ -11,6 +11,7 @@
 
 //                                                 Группа функций консоли
 //                                                 ├─ cin() - кастомный
+//                                                 ❘
 //                                                 ├─ start_skin()
 //                                                 ├─ shop()
 //                                                 ├─ qest selection()
@@ -26,7 +27,7 @@ namespace State{
   void start_skrin();
 
 //                                                 магазин
-//                                                 ├─ гери
+//                                                 ├─ герoи
 //                                                 └─ хилл
   void shop();
 
@@ -45,10 +46,6 @@ namespace State{
 
 };
 
-//                                                 желтый
-#define SETUP_BASE_COLOR std::cout<<"\033[33m";
 
-//                                                 красный
-#define ENGRY std::cout<<"\033[31m";
 
 #endif //CONSOLE_BODY_H_ 

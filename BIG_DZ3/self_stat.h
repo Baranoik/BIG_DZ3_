@@ -10,18 +10,36 @@
 
 //                                                 стата игрока
 //                                                 Singletone
+//                                                 ├─ gold       :: get_gold(); gold_p(); gold_m()
+//                                                 ├─ squad[4]   :: get_squad()
+//                                                 ├─ player     :: get_player()
+//                                                 ❘
+//                                                 └─ Player_Stat()
+//
+//                                                 !! добавть матоды работы с squad
 struct Player_Stat{
  private:
 
-  static Player_Stat* player;
+  int gold;
+  Hero* squad[4];
 
+  static Player_Stat* player;
   Player_Stat();
 
  public:
 
-  int gold;
+//                                                 gust getter
+  int get_gold();
 
-  Hero* squad[4];
+//                                                 возрощает члена
+//                                                 просто номер (1-4)   
+  Hero* get_squad(int number);
+
+//                                                 увеличение количесва залота
+  void gold_p(int count);
+
+//                                                 уменьшение количесва залота
+  void gold_m(int count);
 
   static Player_Stat& get_player();  
 

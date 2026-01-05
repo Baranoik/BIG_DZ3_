@@ -16,8 +16,13 @@ class Hero;
 
 //                                                 ==========================================================
 
-/*
-                                                   SinglTone структура харнения данных о героях <имя, уровень>
+/*                                                 SinglTone структура харнения данных о героях <имя, уровень>
+                                                   ├─ base           :: add(); in(); del(); edit(); size()
+                                                   ├─ average_lv     :: get_avglv();  calc()
+                                                   ❘                                                   
+                                                   ├─ instance       :: get_instance()
+                                                   └─ Hero_lv_base()
+
                                                    подключена к классу Hero
                                                    позволяет сохронять уникальность имен
                                                    и считать актульный уровень персонажей в лавке
@@ -64,6 +69,14 @@ int get_avglv();
 //                                                 ==========================================================
 
 //                                                 виртуальный класс под всех сущест
+//                                                 ├─ armor       :: get_armor()
+//                                                 ├─ max_hp      :: get_max_hp()
+//                                                 ├─ max_mana    :: get_max_mana()
+//                                                 ├─ damage      :: get_damage()
+//                                                 ├─ curent_hp   :: get_curent_hp()
+//                                                 ├─ curent_mana :: get_curent_mana()
+//                                                 ❘
+//                                                 └─ pure_heal()
 class Entity{
 
  protected:
@@ -107,6 +120,19 @@ class Entity{
 //                                                 ==========================================================
 
 //                                                 класс для героев
+//                                                 ├─ Entity
+//                                                 ❘
+//                                                 ├─ name         :: get_name()
+//                                                 ├─ role         :: get_role(); get_str_role()
+//                                                 ├─ level        :: get_level()
+//                                                 ├─ role_configs :: get_role_stats()
+//                                                 ❘
+//                                                 ├─ apply_base_stats()
+//                                                 ├─ apply_growth_stats()
+//                                                 ❘
+//                                                 ├─ lv_up()
+//                                                 ├─ Hero()
+//                                                 └─ ~Hero()
 class Hero : public Entity{
 
  private:
