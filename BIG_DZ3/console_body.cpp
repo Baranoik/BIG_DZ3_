@@ -31,7 +31,7 @@ void State::self_review(){
   for(int i = 1 ; i <= SQUAD_SIZE; i++ ){
     if (PLAYER.get_squad(i) != nullptr){
       
-      PLAYER.get_squad(i)->print();
+      PLAYER.get_squad(i)->print(0);
 
       counter++;
       }
@@ -107,22 +107,18 @@ void State::shop(){};
 void State::quest_selection(){};
 
 int main(){
-  Hero s;
-  s.print();
-  s.lv_up(0);
-  s.print();
 
-  Hero s4;
-  s4.print();
-  s4.lv_up(0);
-  s4.print();  
-  Hero s5;
-  s5.print();
-  s5.lv_up(0);
-  s5.print();  
-  Hero s6;
-  s6.print();
-  s6.lv_up(0);
-  s6.print();
+  Hero* s = new Hero();
+  PLAYER.set(s);
+  
+  Hero* s2 = new Hero();
+  PLAYER.set(s2);
+  
+  s2->lv_up(0);
+  s2->lv_up(0);
 
+  Hero* s3 = new Hero();
+  PLAYER.set(s3);
+
+  State::menu();
 }

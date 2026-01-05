@@ -42,6 +42,8 @@ struct Hero_lv_base{
 //                                                 чтоб небыло проблмемм с первыми героями пока список пуст  
   Hero_lv_base();
  
+  Hero_lv_base(const Hero_lv_base&) = delete;
+  Hero_lv_base& operator=(const Hero_lv_base&) = delete;
  public:
 
   static Hero_lv_base& get_instance();
@@ -114,7 +116,11 @@ class Entity{
 //                                                 !! и в боевке как скил какойнибудь (или вторую фазу)
   void pure_heal();
 
-  virtual void print() = 0;
+//                                                 вывод в консоль
+//                                                 (0/1)
+//                                                 ├─ 0 - поверхносная инфа
+//                                                 └─ 1 - все статы
+  virtual void print(bool extension) = 0;
 };
 
 
@@ -167,13 +173,15 @@ class Hero : public Entity{
 //                                                 для вывода работает через ROLE
   std::string get_str_role();
 
-  void print() override;  
+//                                                 выыод в консоль 
+//                                                 (0/1)
+//                                                 ├─ 0 - имя; роль + уровень; хп  
+//                                                 └─ 1 - остальные статы
+  void print(bool extension)override;  
 
 //                                                 повышение уровня
-//                                                 1
-//                                                 просто пирощает статы
-//                                                 0
-//                                                 сразу меняет в Hero_lv_base  
+//                                                 1 -  просто пирощает статы
+//                                                 0 -  сразу меняет в Hero_lv_base  
 //                                                 учитывает роли и взависимости от роли
 //                                                 у статов свои приросты (смотри constans.h)
   void lv_up(bool);

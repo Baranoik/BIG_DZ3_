@@ -83,7 +83,7 @@ std::string Hero::get_str_role(){
   }
 };
 
-void Hero::print(){
+void Hero::print(bool extension){
   std::cout<<
   "=================================="<<"\n";
 
@@ -104,6 +104,24 @@ void Hero::print(){
                         + "/" + std::to_string(this->get_max_hp()) + ' ';
   hp_str.resize(OUTPUT_WIDTH, '=');
   std::cout << hp_str << "\n";
+
+  if (extension) {
+    // MANA
+    std::string mana_str = "MANA: " + std::to_string(this->get_curent_mana()) 
+                          + "/" + std::to_string(this->get_max_mana()) + ' ';
+    mana_str.resize(OUTPUT_WIDTH, '=');
+    std::cout << mana_str << "\n";
+    
+    // ARMOR
+    std::string armor_str = "ARMOR: " + std::to_string(this->get_armor()) + ' ';
+    armor_str.resize(OUTPUT_WIDTH, '=');
+    std::cout << armor_str << "\n";
+    
+    // DAMAGE
+    std::string damage_str = "DMG: " + std::to_string(this->get_damage()) + ' ';
+    damage_str.resize(OUTPUT_WIDTH, '=');
+    std::cout << damage_str << "\n";
+  }
 };
 
 
