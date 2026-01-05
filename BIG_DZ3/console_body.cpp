@@ -30,48 +30,9 @@ void State::self_review(){
 
   for(int i = 1 ; i <= SQUAD_SIZE; i++ ){
     if (PLAYER.get_squad(i) != nullptr){
-
-      // NAME
-      std::string name = PLAYER.get_squad(i)->get_name();
-      name.resize(OUTPUT_WIDTH,'=');
-      std::cout << name << "\n";
       
-      // ROLE
-      std::string role_str = PLAYER.get_squad(i)->get_str_role();
-      role_str.resize(OUTPUT_WIDTH,'=');
-      std::cout << role_str <<"\n";
+      PLAYER.get_squad(i)->print();
 
-      // LV
-      std::string lv_str = std::to_string(PLAYER.get_squad(i)->get_level());
-      lv_str.insert(0,LENGHT_OF_MAX_HERO_INT_STR - lv_str.size(),'0');
-      lv_str.resize(OUTPUT_WIDTH,'=');
-      std::cout << lv_str << "\n";
-
-      // HP
-      std::string hp_str = "HP: " + std::to_string(PLAYER.get_squad(i)->get_curent_hp()) 
-       + "/" + std::to_string(PLAYER.get_squad(i)->get_max_hp());
-       hp_str.resize(OUTPUT_WIDTH, '=');
-      std::cout << hp_str << "\n";
-            
-      // Мана
-      std::string mana_str = "Mana: " + std::to_string(PLAYER.get_squad(i)->get_curent_mana()) 
-      + "/" + std::to_string(PLAYER.get_squad(i)->get_max_mana());
-      mana_str.resize(OUTPUT_WIDTH, '=');
-      std::cout << mana_str << "\n";
-            
-      // Урон
-      std::string damage_str = "DPS: " + std::to_string(PLAYER.get_squad(i)->get_damage());
-      damage_str.insert(0,LENGHT_OF_MAX_HERO_INT_STR - damage_str.size(),'0');
-      damage_str.resize(OUTPUT_WIDTH, '=');
-      std::cout << damage_str << "\n";
-            
-      // Броня
-      std::string armor_str = "ARMOR: " + std::to_string(PLAYER.get_squad(i)->get_armor());
-      armor_str.insert(0,LENGHT_OF_MAX_HERO_INT_STR - armor_str.size(),'0');
-      armor_str.resize(OUTPUT_WIDTH, '=');
-      std::cout << armor_str << "\n";
-            
-      std::cout << "==================================\n";
       counter++;
       }
     }
@@ -146,5 +107,22 @@ void State::shop(){};
 void State::quest_selection(){};
 
 int main(){
-  State::start_skrin();
+  Hero s;
+  s.print();
+  s.lv_up(0);
+  s.print();
+
+  Hero s4;
+  s4.print();
+  s4.lv_up(0);
+  s4.print();  
+  Hero s5;
+  s5.print();
+  s5.lv_up(0);
+  s5.print();  
+  Hero s6;
+  s6.print();
+  s6.lv_up(0);
+  s6.print();
+
 }

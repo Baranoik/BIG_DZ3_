@@ -43,7 +43,9 @@ std::string generate_random_name() {
 //                                             Hero
 
 
-const RoleStats& Hero::get_role_stats(ROLE role) {return role_configs.getStats(static_cast<int>(role));};
+const RoleStats& Hero::get_role_stats(ROLE role_t) {
+  return role_configs.getStats(static_cast<int>(role_t));
+};
 
 std::string Hero::get_name(){return name;};
 
@@ -72,29 +74,55 @@ std::string Hero::get_str_role(){
     break;
   }
 
-  if (ans == "ERROR  - NON VALID ROLE"){return ans;}
+  if (ans == "ERROR  - NON VALID ROLE"){
+    ERROR("GET_STR_ROLE() INCORET INPUT : NON VALID ROLE");
+    return ans;}
   else{
     ans.resize(ROLE_LENGH, ' ');
     return ans;
   }
 };
 
+void Hero::print(){
+  std::cout<<
+  "=================================="<<"\n";
+
+  std::string name = this->get_name();
+  name.resize(OUTPUT_WIDTH,'=');
+  std::cout << name << "\n";
+      
+  // ROLE
+  std::string role_str = this->get_str_role();
+  std::string lv_str = std::to_string(this->get_level());
+  lv_str.insert(0,LENGHT_OF_MAX_HERO_INT_STR - lv_str.size(),'0');
+  std::string role_lv = role_str + ' ' + lv_str + ' ';
+  role_lv.resize(OUTPUT_WIDTH,'=');
+  std::cout << role_lv <<"\n";
+
+  // HP
+  std::string hp_str = "HP: " + std::to_string(this->get_curent_hp()) 
+                        + "/" + std::to_string(this->get_max_hp()) + ' ';
+  hp_str.resize(OUTPUT_WIDTH, '=');
+  std::cout << hp_str << "\n";
+};
+
+
 void Hero::apply_base_stats() {
   const RoleStats& stats = get_role_stats(role);
   
-  armor = stats.base.armor;
-  max_hp = BASE_HP * stats.base.hp_multiplier;
-  max_mana = BASE_MANA * stats.base.mana_multiplier;
-  damage = BASE_DMG * stats.base.damage_multiplier;
+  armor = stats.base.base_role_armor;
+  max_hp = BASE_HP * stats.base.base_role_hp;
+  max_mana = BASE_MANA * stats.base.base_role_mana;
+  damage = BASE_DMG * stats.base.base_role_damage;
 };
 
 void Hero::apply_growth_stats() {
   const RoleStats& stats = get_role_stats(role);
   
-  armor += stats.growth.armor_growth;
-  max_hp += stats.growth.hp_growth;
-  max_mana += stats.growth.mana_growth;
-  damage += stats.growth.damage_growth;
+  armor += stats.growth.growth_role_armor;                
+  max_hp += stats.growth.growth_role_hp;                 
+  max_mana += stats.growth.growth_role_mana;              
+  damage += stats.growth.growth_role_damage; 
 };
 
 void Hero::lv_up(bool incialization){
@@ -111,15 +139,9 @@ Hero::Hero(){
   name = generate_random_name();
   role = static_cast<ROLE>(rand_role(gen));
   
-  // Инициализация характеристик
   apply_base_stats();
   
-  curent_hp = max_hp;
-  curent_mana = max_mana;
-  
-  while(level < BASE.get_avglv()){
-    lv_up(1);
-  }
+  while(level < BASE.get_avglv()){lv_up(1);}
 
   pure_heal();
   BASE.add(*this);

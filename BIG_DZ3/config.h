@@ -3,20 +3,20 @@
 
 #include <vector>
 
-//                                                 струткура для хранения базвых значений
+//                                                 структура для хранения базовых значений
 struct BaseStats {
-  int armor;
-  int hp_multiplier;
-  int mana_multiplier;
-  double damage_multiplier;
+  int base_role_hp;           
+  int base_role_mana;         
+  int base_role_armor;        
+  double base_role_damage;  
 };
 
-//                                                 струткура для хранения приростов
+//                                                 структура для хранения приростов
 struct GrowthStats {
-  int armor_growth;
-  int hp_growth;
-  int mana_growth;
-  double damage_growth;
+  int growth_role_hp;         
+  int growth_role_mana;       
+  int growth_role_armor;      
+  double growth_role_damage; 
 };
 
 //                                                 струткура для хранения всех статов роли

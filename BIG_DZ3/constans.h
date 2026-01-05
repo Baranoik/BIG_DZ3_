@@ -19,7 +19,7 @@
     } while(0)
 
 #define BASE_GOLD 200    
-#define OUTPUT_WIDTH 36
+#define OUTPUT_WIDTH 34
 #define LENGHT_OF_MAX_PLAER_GOLD_STR 5
 #define LENGHT_OF_MAX_HERO_INT_STR 3
 #define SQUAD_SIZE 4

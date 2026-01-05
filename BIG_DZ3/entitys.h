@@ -113,6 +113,8 @@ class Entity{
 //                                                 !! расчитываб использвать как функцию в лавке
 //                                                 !! и в боевке как скил какойнибудь (или вторую фазу)
   void pure_heal();
+
+  virtual void print() = 0;
 };
 
 
@@ -165,6 +167,8 @@ class Hero : public Entity{
 //                                                 для вывода работает через ROLE
   std::string get_str_role();
 
+  void print() override;  
+
 //                                                 повышение уровня
 //                                                 1
 //                                                 просто пирощает статы
@@ -193,7 +197,7 @@ extern std::string core[ARR_LENGH_OF_NAME_PARTS];
 //                                                 третья часть в генерации имени
 extern std::string suffix[ARR_LENGH_OF_NAME_PARTS];
 
-//                                                 все имена длинной в 12 сиволов 
+//                                                 все имена длинной в NAME_LENGH сиволов 
 //                                                 вне зависимости от количесва в них букв
 std::string generate_random_name();
 
