@@ -6,7 +6,7 @@
 #define SWAP_PRICE 50
 #define LENGHT_OF_STORE_CHOICE 4
 #define BASE_GOLD 200    
-
+#define HEAL_PRICE 50
 
 #define SQUAD_SIZE 4
 #define ROLE_LENGH 7

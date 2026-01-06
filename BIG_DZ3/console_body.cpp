@@ -34,20 +34,244 @@ void State::self_review(){
       std::cout<<"\n";
       counter++;
       }
+    else{
+      std::cout<<"==================================\n"
+               <<"[⊹] ==============================\n"
+               <<"[⊹] ==============================\n"
+               <<"[⊹] ==============================\n\n";
+    }
     }
     
   if (counter == 0) {  
     std::cout << "You got no heros in you're squad =\n";
   }
     
+
   std::cout<< "==================================\n";
-  std::cout<< "=  Press any button to continue  =\n";
-  State::cin();
+  std::cout<< "Press 'h' + number to heal ($) ===\n";
+  std::cout<< "Press 'r' + num1 num2 to move ====\n";
+  std::cout<< "Press 'i' + number to inspect ====\n";
+  std::cout<< "Press 'f' + number to remove  ====\n";
+  std::cout<< "= Press any other key to return  =\n";
+  std::cout<< "==================================\n";
+  
+  char input_char = State::cin();
+  
+  switch (input_char) {
+    case 'h': {
+    
+      char number_char = State::cin();
+      
+      if (number_char < '1' || number_char > '9') {
+        GAME_MESSAGE("Invalid input - Enter number !");
+        State::self_review();
+        break;
+      }
+      
+      int hero_num = number_char - '0';
+      
+      if (hero_num < 1 || hero_num > SQUAD_SIZE) {
+        State::self_review();
+        break;
+      }
+      
+      if (PLAYER.get_squad(hero_num) == nullptr) {
+        GAME_MESSAGE("No hero at position!");
+        State::self_review();
+        break;
+      }
+      
+      if (PLAYER.get_gold() < HEAL_PRICE) {
+        GAME_MESSAGE("Not enough gold ");
+        State::self_review();
+        break;
+      }
+      
+      Hero* hero = PLAYER.get_squad(hero_num);
+      
+      PLAYER.gold_m(HEAL_PRICE);
+      hero->pure_heal();
+      
+      std::cout << "======== Hero fully healed! ========\n";
 
-  SPACE
+      system("sleep 1");
+      
+      State::self_review();
+      break;
+    }
+      
+    case 'r': {
+      char num1_char = State::cin();
+      
+      SPACE
 
-  State::menu();
+      if (num1_char < '1' || num1_char > '9') {
+        GAME_MESSAGE("Invalid input - Enter number !");
+        State::self_review();
+        break;
+      }
+      
+      int from_pos = num1_char - '0';
+      
+      if (from_pos < 1 || from_pos > SQUAD_SIZE) {
+        GAME_MESSAGE("Invalid hero number!");
+        SPACE
+        State::self_review();
+        break;
+      }
+      
+      if (PLAYER.get_squad(from_pos) == nullptr) {
+        GAME_MESSAGE("No hero at position ");
+        SPACE
+        State::self_review();
+        break;
+      }
+      SPACE
+      PLAYER.get_squad(from_pos)->print(0);
+      std::cout << "===== Enter target or cancel =====\n";
+
+      char num2_char = State::cin();
+      
+      if (num2_char == 'c' || num2_char == 'C') {
+        system("sleep 1");
+        SPACE
+        State::self_review();
+        break;
+      }
+      
+      if (num2_char < '1' || num2_char > '9') {
+        GAME_MESSAGE("Invalid input - Enter number or c!");
+        SPACE
+        State::self_review();
+        break;
+      }
+      
+      int to_pos = num2_char - '0';
+      
+      if (to_pos < 1 || to_pos > SQUAD_SIZE) {
+        GAME_MESSAGE("Invalid hero number!");
+        SPACE
+        State::self_review();
+        break;
+      }
+      
+      if (from_pos == to_pos) {
+
+        system("sleep 1");
+        State::self_review();
+        break;
+      }
+      
+      PLAYER.replace(from_pos, to_pos);
+      SPACE
+      system("sleep 1");
+      State::self_review();
+      break;
+    }
+    
+    case 'i': {
+      char number_char = State::cin();
+      
+      if (number_char < '1' || number_char > '9') {
+        GAME_MESSAGE("Invalid input - Enter number !");
+        State::self_review();
+        break;
+      }
+      
+      int hero_num = number_char - '0';
+      
+      if (hero_num < 1 || hero_num > SQUAD_SIZE) {
+        GAME_MESSAGE("Invalid hero number!");
+        State::self_review();
+        break;
+      }
+      
+      if (PLAYER.get_squad(hero_num) == nullptr) {
+        GAME_MESSAGE("No hero at position ");
+        State::self_review();
+        break;
+      }
+      
+      Hero* hero = PLAYER.get_squad(hero_num);
+      
+      std::cout << "==================================\n";
+      std::cout << "\n[" << (hero_num) << "]\n";
+      hero->print(1);
+      std::cout << "==================================\n"
+                << "= Press any other key to return  =\n";
+      
+      State::cin();
+      State::self_review();
+      break;
+    }
+  
+    case 'f': {
+  char number_char = State::cin();
+  
+  if (number_char < '1' || number_char > '9') {
+    GAME_MESSAGE("Invalid input - Enter number !");
+    State::self_review();
+    break;
+  }
+  
+  int hero_num = number_char - '0';
+  
+  if (hero_num < 1 || hero_num > SQUAD_SIZE) {
+    GAME_MESSAGE("Invalid hero number!");
+    State::self_review();
+    break;
+  }
+  
+  if (PLAYER.get_squad(hero_num) == nullptr) {
+    GAME_MESSAGE("No hero at position ");
+    State::self_review();
+    break;
+  }
+  
+  Hero* hero_to_remove = PLAYER.get_squad(hero_num);
+  
+  std::cout << "\n==================================\n";
+  std::cout << "Hero to remove:                  =\n";
+  std::cout << "==================================\n";
+  hero_to_remove->print(0);
+  std::cout << "==================================\n";
+  std::cout << "Press 'y' to confirm removal     =\n";
+  std::cout << "=    Press any key to cancel     =\n";
+  std::cout << "==================================\n";
+  
+  char confirm = State::cin();
+  
+  if (confirm == 'y' || confirm == 'Y') {
+
+    Hero* removed_hero = PLAYER.remove(hero_num);
+    
+    if (removed_hero != nullptr) {
+      delete removed_hero;
+      
+      std::cout << "\n==================================\n"
+                << "Hero removed from position =======\n"
+                << "==================================\n";
+      system("sleep 1");
+    } else {
+      GAME_MESSAGE("Failed to remove hero!");
+      State::self_review();
+      break;
+    }
+  } else {
+    system("sleep 1");
+  }
+  
+  State::self_review();
+  break;
+  }
+    
+    default:{
+      SPACE
+      State::menu();
+      break;}
+  }
 };
+
 
 bool Stroge_flag = 1;
 
@@ -89,7 +313,8 @@ void State::shop() {
   std::cout << "==================================\n"
             << "Press 'b' + number to buy a hero =\n"
             << "Press 's' to swap heroes =========\n"
-            << "=Press any other key to return  ==\n";
+            << "Press 'i' + number to inspect ====\n"
+            << "= Press any other key to return  =\n";
   
   char input = State::cin();
   
@@ -151,7 +376,7 @@ void State::shop() {
       break;
     }
       
-    case 's':
+    case 's':{
       if (PLAYER.get_gold() >= SWAP_PRICE) {
         PLAYER.gold_m(SWAP_PRICE);
         
@@ -171,14 +396,73 @@ void State::shop() {
         SPACE
         State::shop();
       }
-      break;
+      break;}
+    
+    case 'i': {
+      char number_char = State::cin();
       
-    default:
+      if (number_char < '1' || number_char > '9') {
+        GAME_MESSAGE("Invalid input - Enter number !");
+        State::shop();
+        break;
+      }
+      
+      int hero_index = number_char - '0';
+      
+      if (hero_index < 1 || hero_index > LENGHT_OF_STORE_CHOICE) {
+        GAME_MESSAGE("Invalid hero number!");
+        State::shop();
+        break;
+      }
+      
+      Hero* selected_hero = shop_heroes[hero_index - 1];
+      int hero_price = selected_hero->get_level() * BASE_HER0_PRICE;
+      
+      std::cout << "==================================\n";
+      std::cout << "\n[" << (hero_index) << "] " + std::to_string((selected_hero->get_level()) * BASE_HER0_PRICE)+"$\n";
+
+      selected_hero->print(1);
+      
+      std::cout << "==================================\n"
+                << "Press 'b' to buy this hero =======\n"
+                << "= Press any other key to return  =\n";
+      
+      char choice = State::cin();
+      
+      if (choice == 'b') {
+        if (PLAYER.get_gold() < hero_price) {
+          GAME_MESSAGE("Not enough gold!");
+          State::shop();
+          break;
+        }
+        
+        if (PLAYER.free_pos() == 0) {
+          GAME_MESSAGE("Squad is full (4/4)!");
+          State::shop();
+          break;
+        }
+        
+        PLAYER.gold_m(hero_price);
+        shop_heroes.erase(shop_heroes.begin() + (hero_index - 1));
+        PLAYER.set(selected_hero);
+        shop_heroes.push_back(new Hero());
+        
+        SPACE
+        std::cout << "=        Hero purchased!         =\n";
+        system("sleep 1");
+      }
+      
+      SPACE
+      State::shop();
+      break;
+    }
+      
+    default:{
 
       SPACE
 
       State::menu();
-      break;
+      break;}
   }
 };
 
