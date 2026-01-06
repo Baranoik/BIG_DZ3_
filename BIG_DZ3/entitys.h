@@ -5,6 +5,7 @@
 #include<vector>
 #include<random>
 #include"constans.h"
+#include"output_config.h"
 #include"config.h"
 
 extern std::random_device rd;

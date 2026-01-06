@@ -8,6 +8,9 @@
 #include"constans.h"
 #include"entitys.h"
 #include"self_stat.h"
+#include"output_config.h"
+
+extern bool Stroge_flag;
 
 //                                                 Группа функций консоли
 //                                                 ├─ cin() - кастомный
@@ -26,9 +29,19 @@ namespace State{
 //                                                 обложка
   void start_skrin();
 
-//                                                 магазин
-//                                                 ├─ герoи
-//                                                 └─ хилл
+//                                                 магазин 
+//                                                 bool Stroge_flag
+//                                                 ├─ 1 - при сл запуске обновит список
+//                                                 └─ 0 - ничего
+//                                                 <Hero*> shop_heroes - список героев в асортименте
+//                                                 ├─ список героев
+//                                                 ├─ покупка героев
+//                                                 ├─ обновление спска
+//                                                 ├─ проверки
+//                                                 └─ работа с вводом
+//                                                     ├─ 'b' + номер              :: [self_stat.h : set(номер)]
+//                                                     ├─ 's' - Stroge_flag = 0    :: [State::shop()]
+//                                                     └─ '░' - возврат в меню     :: [State::menu()]
   void shop();
 
 //                                                 выбор квесто сложный и простой

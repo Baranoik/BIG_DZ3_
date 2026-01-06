@@ -1,5 +1,5 @@
 #include"self_stat.h"
-
+#include"output_config.h"
 
 //=================================================
 //                                        Singltone
