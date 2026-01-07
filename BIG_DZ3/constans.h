@@ -13,7 +13,7 @@
 #define ARR_LENGH_OF_NAME_PARTS 10
 #define NAME_LENGH 15
 
-#define BASE_DMG 2
+#define BASE_DMG 5
 #define BASE_HP 15
 #define BASE_MANA 10
 
@@ -24,7 +24,6 @@
 #define WARLOK_BASE_ARMOR 0
 #define RANGER_BASE_ARMOR 2
 #define CLERIK_BASE_ARMOR 1
-//                                                 ===========================================
 
 #define WARIOR_ARMOR_MULTYPLAER 2
 #define WARLOK_ARMOR_MULTYPLAER 1
@@ -36,7 +35,6 @@
 #define WARLOK_BASE_HP 1
 #define RANGER_BASE_HP 2
 #define CLERIK_BASE_HP 1
-//                                                 ===========================================
 
 #define WARIOR_HPBAR_MULTYPLAER 2
 #define WARLOK_HPBAR_MULTYPLAER 1
@@ -48,7 +46,6 @@
 #define WARLOK_BASE_MANA 2
 #define RANGER_BASE_MANA 3
 #define CLERIK_BASE_MANA 4
-//                                                 ===========================================
 
 #define WARIOR_MANA_MULTYPLAER 1
 #define WARLOK_MANA_MULTYPLAER 5
@@ -56,9 +53,14 @@
 #define CLERIK_MANA_MULTYPLAER 2
 //                                                 ===========================================
 
-#define WARIOR_DMG_MULTYPLAER 1.5
-#define WARLOK_DMG_MULTYPLAER 1.5
-#define RANGER_DMG_MULTYPLAER 3.0
-#define CLERIK_DMG_MULTYPLAER 1.0
+#define WARIOR_BASE_DMG 1
+#define WARLOK_BASE_DMG 2
+#define RANGER_BASE_DMG 2
+#define CLERIK_BASE_DMG 1
+
+#define WARIOR_DMG_MULTYPLAER 6
+#define WARLOK_DMG_MULTYPLAER 5
+#define RANGER_DMG_MULTYPLAER 7
+#define CLERIK_DMG_MULTYPLAER 4
 
 #endif // CONSTANS_H_

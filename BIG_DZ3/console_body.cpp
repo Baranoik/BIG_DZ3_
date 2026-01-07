@@ -537,7 +537,7 @@ input = State::cin();
 
 
 void State::quest_selection(){};
-
+/*
 int main(){
 
   Hero* s = new Hero();
@@ -550,3 +550,4 @@ int main(){
 
   State::start_skrin();
 }
+*/

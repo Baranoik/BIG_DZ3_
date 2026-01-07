@@ -46,6 +46,11 @@ namespace State{
   void shop();
 
 //                                                 выбор квесто сложный и простой
+/*
+                                                  !!сделать счетчик квестов
+                                                  !!
+*/
+
   void quest_selection();
 
 //                                                 просмотр отряда
@@ -60,7 +65,7 @@ namespace State{
 //                                                     ├─ 'h' + номер              :: лечение героя [Hero::pure_heal()]
 //                                                     ├─ 'r' + номер + номер      :: перемещение героя [self_stat.h : replace()]
 //                                                     ├─ 'f' + номер              :: увольнение героя [self_stat.h : remove()]
-//                                                     ├─ 'q' + номер              :: детальный просмотр [Hero::print(1)]
+//                                                     ├─ 'i' + номер              :: детальный просмотр [Hero::print(1)]
 //                                                     └─ '░'                      :: возврат в меню [State::menu()]
   void self_review();
   void self_review();

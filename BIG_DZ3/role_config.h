@@ -1,24 +1,8 @@
-#ifndef CONFIG_H_
-#define CONFIG_H_
+#ifndef ROLE_CONFIG_H_
+#define ROLE_CONFIG_H_
 
 #include <vector>
-
-//                                                 структура для хранения базовых значений
-struct BaseStats {
-  int base_role_hp;           
-  int base_role_mana;         
-  int base_role_armor;        
-  double base_role_damage;  
-};
-
-//                                                 структура для хранения приростов
-struct GrowthStats {
-  int growth_role_hp;         
-  int growth_role_mana;       
-  int growth_role_armor;      
-  double growth_role_damage; 
-};
-
+#include"entitys_config.h"
 //                                                 струткура для хранения всех статов роли
 struct RoleStats {
   BaseStats base;
@@ -42,7 +26,6 @@ public:
 };
 
 //                                                 список всех ролей
-//                                                 !!! задумка использовать это как аргумант функции действий в боевке
 enum ROLE{
 /*                                                 Воин
 
@@ -74,4 +57,4 @@ enum ROLE{
   CLERIK = 3,
 };
 
-#endif // CONFIG_H_
+#endif // ROLE_CONFIG_H_

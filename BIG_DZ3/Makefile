@@ -1,17 +1,29 @@
-BIG_DZ3: entitys.o config.o console_body.o self_stat.o
-	g++ entitys.o config.o console_body.o self_stat.o -o BIG_DZ3
+BIG_DZ3: entitys.o console_body.o self_stat.o enemy_config.o quest_config.o role_config.o room_config.o main.o
+	g++ entitys.o console_body.o self_stat.o enemy_config.o quest_config.o role_config.o room_config.o main.o -o BIG_DZ3
 
-entitys.o: entitys.cpp entitys.h constans.h config.h
+entitys.o: entitys.cpp entitys.h constans.h entitys_config.h
 	g++ -c entitys.cpp
-
-config.o: config.cpp config.h
-	g++ -c config.cpp
 
 console_body.o: console_body.cpp console_body.h constans.h entitys.h self_stat.h
 	g++ -c console_body.cpp
 
 self_stat.o: self_stat.cpp self_stat.h constans.h entitys.h
 	g++ -c self_stat.cpp
+
+enemy_config.o: enemy_config.cpp enemy_config.h
+	g++ -c enemy_config.cpp
+
+quest_config.o: quest_config.cpp quest_config.h
+	g++ -c quest_config.cpp
+
+role_config.o: role_config.cpp role_config.h
+	g++ -c role_config.cpp
+
+room_config.o: room_config.cpp room_config.h
+	g++ -c room_config.cpp
+
+main.o: main.cpp constans.h entitys.h console_body.h self_stat.h
+	g++ -c main.cpp
 
 clean:
 	rm -f *.o BIG_DZ3

@@ -124,23 +124,29 @@ void Hero::print(bool extension){
   }
 };
 
+void Hero::print_short() {
+  
+  std::string info = name + " HP:" + std::to_string(get_curent_hp()) + "/" + std::to_string(get_max_hp()) + " ";
+  info.resize(OUTPUT_WIDTH, '=');
+  std::cout << info << "\n";
+}
 
 void Hero::apply_base_stats() {
   const RoleStats& stats = get_role_stats(role);
   
-  armor = stats.base.base_role_armor;
-  max_hp = BASE_HP * stats.base.base_role_hp;
-  max_mana = BASE_MANA * stats.base.base_role_mana;
-  damage = BASE_DMG * stats.base.base_role_damage;
+  armor = stats.base.base_armor;
+  max_hp = BASE_HP * stats.base.base_hp;
+  max_mana = BASE_MANA * stats.base.base_mana;
+  damage = BASE_DMG * stats.base.base_damage;
 };
 
 void Hero::apply_growth_stats() {
   const RoleStats& stats = get_role_stats(role);
   
-  armor += stats.growth.growth_role_armor;                
-  max_hp += stats.growth.growth_role_hp;                 
-  max_mana += stats.growth.growth_role_mana;              
-  damage += stats.growth.growth_role_damage; 
+  armor += stats.growth.growth_armor;                
+  max_hp += stats.growth.growth_hp;                 
+  max_mana += stats.growth.growth_mana;              
+  damage += stats.growth.growth_damage; 
 };
 
 void Hero::lv_up(bool incialization){
@@ -230,9 +236,104 @@ Hero_lv_base& Hero_lv_base::get_instance() {
   return instance;
 };
 
+
+//=================================================
+//                                           Enemy
+EnemyConfigs Enemy::enemy_configs;
+
+Enemy::Enemy(EnemyType enemy_type) : type(enemy_type) {
+  initialize_enemy();
+}
+
+void Enemy::initialize_enemy() {
+  const EnemyStats& stats = get_enemy_stats(type);
+  
+  //                                                 установка базовых статов из конфига
+  armor = stats.base.base_armor;
+  max_hp = stats.base.base_hp;
+  max_mana = stats.base.base_mana;
+  damage = static_cast<double>(stats.base.base_damage);
+  
+  //                                                 установка дополнительных полей
+  name = stats.name;
+  difficulty = stats.difficulty;
+  is_boss = stats.is_boss;
+  
+  //                                                 полное здоровье и мана при создании
+  pure_heal();
+}
+
+EnemyType Enemy::get_type() { return type; }
+std::string Enemy::get_name() { return name; }
+double Enemy::get_difficulty() { return difficulty; }
+bool Enemy::get_is_boss() { return is_boss; }
+
+void Enemy::print(bool extended) {
+  std::cout << "==================================\n";
+  
+  std::string enemy_name = name;
+  if (is_boss) {
+    enemy_name = "[BOSS] " + enemy_name;
+  }
+  enemy_name = enemy_name + " ";
+  enemy_name.resize(OUTPUT_WIDTH, '=');
+  std::cout << enemy_name << "\n";
+  
+  //                                                 сложность (аналог уровня)
+  std::string diff_str = "Difficulty: " + std::to_string(difficulty) + " ";
+  diff_str.resize(OUTPUT_WIDTH, '=');
+  std::cout << diff_str << "\n";
+  
+  //                                                 HP
+  std::string hp_str = "HP: " + std::to_string(get_curent_hp()) 
+                      + "/" + std::to_string(get_max_hp()) + ' ';
+  hp_str.resize(OUTPUT_WIDTH, '=');
+  std::cout << hp_str << "\n";
+  
+  if (extended) {
+    //                                                 Броня
+    std::string armor_str = "Armor: " + std::to_string(get_armor()) + ' ';
+    armor_str.resize(OUTPUT_WIDTH, '=');
+    std::cout << armor_str << "\n";
+    
+    //                                                 Урон
+    std::string dmg_str = "Damage: " + std::to_string(static_cast<int>(get_damage())) + ' ';
+    dmg_str.resize(OUTPUT_WIDTH, '=');
+    std::cout << dmg_str << "\n";
+    
+    //                                                 Мана (если есть)
+    if (get_max_mana() > 0) {
+      std::string mana_str = "Mana: " + std::to_string(get_curent_mana()) 
+                            + "/" + std::to_string(get_max_mana()) + ' ';
+      mana_str.resize(OUTPUT_WIDTH, '=');
+      std::cout << mana_str << "\n";
+    }
+    
+    //                                                 Описание
+    const EnemyStats& stats = get_enemy_stats(type);
+    std::string desc = stats.description;
+    if (desc.length() > OUTPUT_WIDTH - 4) {
+      desc = desc.substr(0, OUTPUT_WIDTH - 7) + "...";
+    }
+    desc.resize(OUTPUT_WIDTH, '=');
+    std::cout << desc << "\n";
+  }
+}
+
+void Enemy::print_short() {
+  std::string enemy_name = name;
+  if (is_boss) {
+    enemy_name = "[BOSS]" + enemy_name;
+  }
+  
+  std::string info = enemy_name + " HP:" + std::to_string(get_curent_hp()) + "/" + std::to_string(get_max_hp()) + " ";
+  info.resize(OUTPUT_WIDTH, '=');
+  std::cout << info << "\n";
+}
+
 //=================================================
 //                                            tests
-/*
+
 int main(){
   Hero sss;
   sss.lv_up(0);
@@ -245,5 +346,54 @@ int main(){
   << ssss.get_name() << "\t"<< ssss.get_str_role() << "\tlv- " << ssss.get_level() <<"\n"
   << s.get_name() << "\t"<< s.get_str_role() << "\tlv- " << s.get_level() << "\n"
   << BASE.size() << "\n";
-};
-*/
+
+  std::cout << "\n=== ENEMY SYSTEM DEMONSTRATION ===\n\n";
+  
+  //                                                 создание врагов разных типов
+  Enemy rat(RAT);
+  std::cout << "Rat (Difficulty 0.5):\n";
+  rat.print(false);
+  
+  std::cout << "\n";
+  
+  Enemy wolf(WOLF);
+  std::cout << "Wolf (Difficulty 1.0):\n";
+  wolf.print(false);
+  
+  std::cout << "\n";
+  
+  Enemy zombie(ZOMBIE);
+  std::cout << "Zombie (Difficulty 2.0):\n";
+  zombie.print(true);
+  
+  std::cout << "\n";
+  
+  Enemy dragon(DRAGON_BOSS);
+  std::cout << "Dragon Boss (Difficulty 10.0):\n";
+  dragon.print(true);
+  
+  std::cout << "\n=== SHORT FORMAT DEMO ===\n\n";
+  
+  //                                                 демонстрация короткого формата
+
+  s.print_short();
+  sss.print_short();
+  ssss.print_short();
+  s2.print_short();
+  SPACE
+  rat.print_short();
+  wolf.print_short();
+  zombie.print_short();
+  dragon.print_short();
+  
+  //                                                 проверка геттеров
+  std::cout << "\n=== GETTERS TEST ===\n";
+  std::cout << "Dragon name: " << dragon.get_name() << "\n";
+  std::cout << "Dragon difficulty: " << dragon.get_difficulty() << "\n";
+  std::cout << "Dragon is boss: " << (dragon.get_is_boss() ? "YES" : "NO") << "\n";
+  std::cout << "Dragon HP: " << dragon.get_curent_hp() << "/" << dragon.get_max_hp() << "\n";
+  std::cout << "Dragon damage: " << dragon.get_damage() << "\n";
+  
+  return 0;
+}
+/**/

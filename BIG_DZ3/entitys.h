@@ -6,7 +6,8 @@
 #include<random>
 #include"constans.h"
 #include"output_config.h"
-#include"config.h"
+#include"role_config.h"
+#include"enemy_config.h"
 
 extern std::random_device rd;
 extern std::default_random_engine gen;
@@ -180,6 +181,8 @@ class Hero : public Entity{
 //                                                 └─ 1 - остальные статы
   void print(bool extension)override;  
 
+  void print_short();
+
 //                                                 повышение уровня
 //                                                 1 -  просто пирощает статы
 //                                                 0 -  сразу меняет в Hero_lv_base  
@@ -209,6 +212,77 @@ extern std::string suffix[ARR_LENGH_OF_NAME_PARTS];
 //                                                 все имена длинной в NAME_LENGH сиволов 
 //                                                 вне зависимости от количесва в них букв
 std::string generate_random_name();
+
+//                                                 ==========================================================
+
+//                                                 класс для врагов
+//                                                 ├─ Entity
+//                                                 ❘
+//                                                 ├─ type         :: get_type()
+//                                                 ├─ name         :: get_name()
+//                                                 ├─ difficulty   :: get_difficulty()
+//                                                 ├─ is_boss      :: get_is_boss()
+//                                                 ├─ enemy_configs :: get_enemy_stats()
+//                                                 ❘
+//                                                 ├─ initialize_enemy()
+//                                                 ❘
+//                                                 ├─ print()
+//                                                 ├─ print_short()
+//                                                 ├─ Enemy()
+//                                                 └─ ~Enemy()
+class Enemy : public Entity {
+
+ private:
+//                                                 тип врага из EnemyType enum
+  EnemyType type;
+//                                                 имя врага (фиксированное по типу)
+  std::string name;
+//                                                 уровень сложности врага (дробный)
+  double difficulty;
+//                                                 флаг босса
+  bool is_boss;
+
+  static EnemyConfigs enemy_configs;
+
+//                                                 инициализация статов врага по типу
+  void initialize_enemy();
+
+ public:
+
+//                                                 получение статов врага по типу
+  static const EnemyStats& get_enemy_stats(EnemyType type) {
+    return enemy_configs.getStats(static_cast<int>(type));
+  }
+
+//                                                 just getter
+  EnemyType get_type();
+//                                                 just getter
+  std::string get_name();
+//                                                 just getter
+  double get_difficulty();
+//                                                 just getter
+  bool get_is_boss();
+
+//                                                 вывод в консоль 
+//                                                 (0/1)
+//                                                 ├─ 0 - имя; сложность; хп  
+//                                                 └─ 1 - остальные статы + описание
+  void print(bool extension) override;
+
+//                                                 для списков
+//                                                 ├─ имя + сложность + текущее HP
+//                                                 └─ форматирование под OUTPUT_WIDTH
+  void print_short();
+
+//                                                 создание врага по типу
+//                                                 ├─ фиксированные статы из EnemyConfigs
+//                                                 ├─ полное HP и мана
+//                                                 └─ тип
+  Enemy(EnemyType enemy_type);
+
+//                                                 деструктор 
+  ~Enemy() = default;
+};
 
 
 #endif // ENTITYS_H_
