@@ -13,11 +13,25 @@
 #define ARR_LENGH_OF_NAME_PARTS 10
 #define NAME_LENGH 15
 
+//                                                 ===========================================
 #define BASE_DMG 5
 #define BASE_HP 15
 #define BASE_MANA 10
 
-
+//                                                           Константы для индексов параметров
+#define DMG_MULT_BASE 0
+#define DMG_MULT_GROWTH 1
+#define HEAL_BASE 2
+#define HEAL_GROWTH 3
+#define MANA_RESTORE_BASE 4
+#define MANA_RESTORE_GROWTH 5
+#define DEFENSE_BONUS_BASE 6
+#define DEFENSE_BONUS_GROWTH 7
+#define TARGET_COUNT 8
+#define PROTECTED_ALLIES_BASE 9
+#define PROTECTED_ALLIES_GROWTH 10
+#define SELF_HEAL_BASE 11
+#define SELF_HEAL_GROWTH 12
 //                                                 ===========================================
 
 #define WARIOR_BASE_ARMOR 2

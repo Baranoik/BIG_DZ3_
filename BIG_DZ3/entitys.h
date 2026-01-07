@@ -183,6 +183,21 @@ class Hero : public Entity{
 
   void print_short();
 
+  const Ability& get_ability() const;
+
+  int calculate_ability_mana_cost() const;
+
+  bool can_use_ability() const;
+
+  std::vector<double> calculate_ability_effects() const;
+
+  double get_ability_effect(int param_index) const;
+
+  void print_ability_info() const;
+  
+  std::vector<double> use_ability();
+
+
 //                                                 повышение уровня
 //                                                 1 -  просто пирощает статы
 //                                                 0 -  сразу меняет в Hero_lv_base  

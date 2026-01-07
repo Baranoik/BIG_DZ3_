@@ -2,11 +2,13 @@
 #define ROLE_CONFIG_H_
 
 #include <vector>
+#include<iostream>
 #include"entitys_config.h"
 //                                                 струткура для хранения всех статов роли
 struct RoleStats {
   BaseStats base;
   GrowthStats growth;
+  Ability ability;
 };
 
 //                                                 роли
