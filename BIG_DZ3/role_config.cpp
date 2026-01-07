@@ -33,7 +33,7 @@ RoleConfigs::RoleConfigs() {
     configs.push_back({
         {WARLOK_BASE_HP, WARLOK_BASE_MANA, WARLOK_BASE_ARMOR, WARLOK_BASE_DMG},
         {WARLOK_HPBAR_MULTYPLAER, WARLOK_MANA_MULTYPLAER, WARLOK_ARMOR_MULTYPLAER, WARLOK_DMG_MULTYPLAER},
-        {"Fireball", 
+        {"Firebal", 
          "Attacks enemies with magical fire",
          15, 3,
          "Deals damage to multiple enemies",
@@ -51,7 +51,7 @@ RoleConfigs::RoleConfigs() {
     configs.push_back({
         {RANGER_BASE_HP, RANGER_BASE_MANA, RANGER_BASE_ARMOR, RANGER_BASE_DMG},
         {RANGER_HPBAR_MULTYPLAER, RANGER_MANA_MULTYPLAER, RANGER_ARMOR_MULTYPLAER, RANGER_DMG_MULTYPLAER},
-        {"Viper Shot", 
+        {"Viper  Shot", 
          "Precise shot that restores mana to an ally",
          12, 2,
          "Deals damage to one enemy and restores mana to an ally",

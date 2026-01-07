@@ -118,6 +118,20 @@ class Entity{
 //                                                 !! и в боевке как скил какойнибудь (или вторую фазу)
   void pure_heal();
 
+  void take_damage(int damage) { 
+    curent_hp = curent_hp - damage;
+    if (curent_hp < 0) {
+        curent_hp = 0;
+    }
+  };
+
+  void waste_mana(int amount) {
+    curent_mana = curent_mana - amount;
+    if (curent_mana < 0) {
+        curent_mana = 0;
+    }
+  };
+
 //                                                 вывод в консоль
 //                                                 (0/1)
 //                                                 ├─ 0 - поверхносная инфа
@@ -194,7 +208,7 @@ class Hero : public Entity{
   double get_ability_effect(int param_index) const;
 
   void print_ability_info() const;
-  
+
   std::vector<double> use_ability();
 
 

@@ -154,6 +154,7 @@ bool Hero::can_use_ability() const {
     return curent_mana >= calculate_ability_mana_cost();
 }
 
+// 13 
 std::vector<double> Hero::use_ability() {
     if (!can_use_ability()) {
         return std::vector<double>();
@@ -161,10 +162,6 @@ std::vector<double> Hero::use_ability() {
     
     curent_mana -= calculate_ability_mana_cost();
     std::vector<double> effects = calculate_ability_effects();
-    
-    // Добавляем идентификатор роли и стоимость маны в начало
-    effects.insert(effects.begin(), calculate_ability_mana_cost());
-    effects.insert(effects.begin(), static_cast<double>(role));
     
     return effects;
 }

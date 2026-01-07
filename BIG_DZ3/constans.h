@@ -13,12 +13,26 @@
 #define ARR_LENGH_OF_NAME_PARTS 10
 #define NAME_LENGH 15
 
+//                                                 =============================================
+
+#define DEFENSE_MULTIPLIER 1.5
+#define BASE_DEFENSE_MULTIPLIER 1.0
+#define ARMOR_EFFECTIVENESS 0.3
+#define MINIMUM_DAMAGE 1.0
+
+#define BATTLE_MESSAGE_DELAY 1
+#define VICTORY_DELAY 2
+
+#define MAX_TARGET_SELECTION 9           
+
 //                                                 ===========================================
 #define BASE_DMG 5
 #define BASE_HP 15
 #define BASE_MANA 10
 
 //                                                           Константы для индексов параметров
+#define TOTAL_ABILITY_PARAMS 17
+
 #define DMG_MULT_BASE 0
 #define DMG_MULT_GROWTH 1
 #define HEAL_BASE 2
@@ -32,6 +46,11 @@
 #define PROTECTED_ALLIES_GROWTH 10
 #define SELF_HEAL_BASE 11
 #define SELF_HEAL_GROWTH 12
+
+#define ABILITY_TYPE_PARAM 13
+#define MANA_COST_PARAM 14
+#define HERO_LEVEL_PARAM 15
+#define BASE_DAMAGE_PARAM 16
 //                                                 ===========================================
 
 #define WARIOR_BASE_ARMOR 2
@@ -61,10 +80,10 @@
 #define RANGER_BASE_MANA 3
 #define CLERIK_BASE_MANA 4
 
-#define WARIOR_MANA_MULTYPLAER 1
-#define WARLOK_MANA_MULTYPLAER 5
-#define RANGER_MANA_MULTYPLAER 1
-#define CLERIK_MANA_MULTYPLAER 2
+#define WARIOR_MANA_MULTYPLAER 3
+#define WARLOK_MANA_MULTYPLAER 10
+#define RANGER_MANA_MULTYPLAER 4
+#define CLERIK_MANA_MULTYPLAER 5
 //                                                 ===========================================
 
 #define WARIOR_BASE_DMG 1
