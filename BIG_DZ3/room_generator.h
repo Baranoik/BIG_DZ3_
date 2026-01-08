@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include "constans.h"
+#include"output_config.h"
 #include "entitys.h"
 #include "room_config.h"
 #include"batle.h"
@@ -15,15 +16,17 @@
                                                    ├─ total_difficulty :: суммарная сложность
                                                    ├─ has_enemies      :: флаг наличия врагов
                                                    ❘
-                                                   └─ has_treasure     :: флаг сокровища
+                                                   ├─ has_treasure     :: флаг сокровища
+                                                   └─ is_boss_room     :: флаг босса
 */
 struct Room {
-    std::string description;
-    int gold_reward;
-    std::vector<EnemyType> enemies;
-    double total_difficulty;
-    bool has_enemies;
-    bool has_treasure;
+  std::string description;
+  int gold_reward;
+  std::vector<EnemyType> enemies;
+  double total_difficulty;
+  bool has_enemies;
+  bool has_treasure;
+  bool is_boss_room;
 };
 
 /*                                                 генератор комнат для подземелий
@@ -35,7 +38,8 @@ struct Room {
                                                    ├─ generate_random_room()    :: случайный тип
                                                    ├─ generate_battle_room()    :: боевая комната
                                                    ├─ generate_treasure_room()  :: сокровищница
-                                                   └─ generate_empty_room()     :: пустая комната
+                                                   ├─ generate_empty_room()     :: пустая комната
+                                                   └─ generate_boss_room()      :: комната с боссом
 */
 class RoomGenerator {
 private:
@@ -50,7 +54,7 @@ private:
                                                    ├─ определяет лимит сложности
                                                    └─ гарант мин 1 враг
 */  
-  static std::vector<EnemyType> generate_enemies(int avg_level);
+  static std::vector<EnemyType> generate_enemies(int avg_level, bool is_boss_room = false);
     
 public:
 
@@ -78,6 +82,9 @@ public:
   
 //                                                 генерирует пустую комнату
   static Room generate_empty_room(int avg_level);
+
+//                                                 тоже генерирует комнату  
+  static Room generate_boss_room(int avg_level);  
 };
 
 #endif // ROOM_GENERATOR_H_

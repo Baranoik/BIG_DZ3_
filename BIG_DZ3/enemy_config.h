@@ -61,6 +61,8 @@ enum EnemyType{
   WYVERN = 9,
 
   DRAGON_BOSS = 10,
+
+  STONE_TITAN = 11,
 };
 
 

@@ -53,6 +53,19 @@ RoomConfigs::RoomConfigs() {
     0.0,                     
     true                     
   });
+
+  //                                                 комната с боссом
+  configs.push_back({
+    {
+        "Boss chamber",
+        "Final challenge!", "The master appears!", "Ultimate battle!", "Lord's lair!",
+        "Throne of evil!", "Champion's arena!", "Sanctum of power!", "Hall of the fallen!"
+    },
+    1000,
+    5000,
+    3.0,
+    true
+  });
 }
 
 const RoomConfig& RoomConfigs::get_config(int room_type) const {

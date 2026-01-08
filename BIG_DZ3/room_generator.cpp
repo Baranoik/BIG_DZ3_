@@ -6,17 +6,43 @@ std::default_random_engine generator_gen(generator_rd());
 
 RoomConfigs RoomGenerator::room_configs;
 
-std::vector<EnemyType> RoomGenerator::generate_enemies(int avg_level) {
+std::vector<EnemyType> RoomGenerator::generate_enemies(int avg_level,  bool is_boss_room) {
   std::vector<EnemyType> enemies;
-  double max_difficulty = avg_level * SQUAD_SIZE; // Максимальная сложность с учетом отряда
+  double max_difficulty = avg_level * SQUAD_SIZE;
   double current_difficulty = 0.0;
 
-//                                                 собираем всех доступных врагов
+
+  if (is_boss_room) {
+  std::vector<EnemyType> boss_list;
+  
+  EnemyConfigs temp_config;
+  int enemy_types_count = temp_config.get_configs_size();
+  
+  for (int i = 0; i < enemy_types_count; i++) {
+    EnemyType enemy_type = static_cast<EnemyType>(i);
+    const EnemyStats& stats = Enemy::get_enemy_stats(enemy_type);
+    
+    if (stats.is_boss) {
+      boss_list.push_back(enemy_type);
+    }
+  }
+  
+  if (!boss_list.empty()) {
+    std::uniform_int_distribution<> boss_dist(0, boss_list.size() - 1);
+    enemies.push_back(boss_list[boss_dist(generator_gen)]);
+  } else {
+
+    enemies.push_back(DRAGON_BOSS);
+  }
+  
+  return enemies;
+  }
+
+
   std::vector<EnemyType> available_enemies;
 
-//                                                 или через временный объект
   EnemyConfigs temp_config;
-  int enemy_types_count = temp_config.get_configs_size(); // Если такой метод
+  int enemy_types_count = temp_config.get_configs_size();
   for (int i = 0; i < enemy_types_count; i++) {
     EnemyType enemy_type = static_cast<EnemyType>(i);
     const EnemyStats& stats = Enemy::get_enemy_stats(enemy_type);
@@ -27,21 +53,20 @@ std::vector<EnemyType> RoomGenerator::generate_enemies(int avg_level) {
   }
 
 
-//                                                 если ничего не доступно, используем крысу
+
   if (available_enemies.empty()) {
     available_enemies.push_back(RAT);
  }
 
-//                                                 НОВАЯ МЕТОДИКА ГЕНЕРАЦИИ:
-//                                                 1. Случайное количество врагов от 1 до 4
+
   std::uniform_int_distribution<> count_dist(1, 4);
   int max_enemies = count_dist(generator_gen);
 
-//                                                 2. Начинаем с самого слабого врага
+
   EnemyType current_enemy = RAT;
  double current_enemy_diff = 0.5;
 
-//                                                 3. Ищем самого слабого врага
+
   for (EnemyType enemy_type : available_enemies) {
     const EnemyStats& stats = Enemy::get_enemy_stats(enemy_type);
     if (stats.difficulty < current_enemy_diff) {
@@ -50,8 +75,8 @@ std::vector<EnemyType> RoomGenerator::generate_enemies(int avg_level) {
     }
   }
 
-//                                                 4. Генерация по методике:
-  int last_generated_value = 1; // начинаем с 1
+
+  int last_generated_value = 1;
   int enemies_generated = 0;
 
   while (enemies_generated < max_enemies && current_difficulty < max_difficulty) {
@@ -162,49 +187,67 @@ Room RoomGenerator::generate_room(int room_type, int avg_level) {
   room.has_enemies = config.has_enemies;
   room.has_treasure = (room_type == TREASURE_ROOM);
   
+  bool is_boss_room = (room_type == BOSS_ROOM);
+  room.is_boss_room = is_boss_room;
+  
   if (room.has_enemies) {
-    room.enemies = generate_enemies(avg_level);
+    room.enemies = generate_enemies(avg_level, is_boss_room);
     room.total_difficulty = 0.0;
+    
     for (EnemyType enemy_type : room.enemies) {
       const EnemyStats& stats = Enemy::get_enemy_stats(enemy_type);
       room.total_difficulty += stats.difficulty;
     }
     room.gold_reward = 0;
+    
+    if (is_boss_room) {
+      const EnemyStats& boss_stats = Enemy::get_enemy_stats(room.enemies[0]);
       
-    show_room_banner(room_type, room.description, room.total_difficulty, room.enemies.size());
-      
+      GAME_MESSAGE("!!! BOSS BATLE !!!");
+
+    } 
+    
+    else {
+      show_room_banner(room_type, room.description, room.total_difficulty, room.enemies.size());
+    }
+    
     std::vector<Enemy*> battle_enemies;
     for (EnemyType enemy_type : room.enemies) {
       battle_enemies.push_back(new Enemy(enemy_type));
     }
     
     batle(battle_enemies);
-      
+    
     for (auto enemy : battle_enemies) {
-        delete enemy;
+      delete enemy;
     }
-      
+    
   } else {
     room.enemies.clear();
     room.total_difficulty = 0.0;
   }
   
-  if (room.has_treasure) {
+  if (room.has_treasure || is_boss_room) {
     std::uniform_int_distribution<> gold_dist(config.min_gold, config.max_gold);
     room.gold_reward = gold_dist(generator_gen);
-      
+    
     if (avg_level > 1) {
       room.gold_reward = static_cast<int>(room.gold_reward * avg_level * config.gold_multiplier);
     }
-      
-    show_room_banner(room_type, room.description, 0, 0);
-      
-    std::cout << "Found " << room.gold_reward << " gold!\n";
+    
+    if (is_boss_room) {
+      GAME_MESSAGE("! BOSS  FALLEN !");
+    } 
+    
+    else {
+      std::cout << "Found " << room.gold_reward << " gold!\n";
+    }
     std::cout << "==================================\n";
     system("sleep 1");
-  } else if (!room.has_enemies) {
-      room.gold_reward = 0;
-    
+  } 
+  
+  else if (!room.has_enemies) {
+    room.gold_reward = 0;
     show_room_banner(room_type, room.description, 0, 0);
   }
   

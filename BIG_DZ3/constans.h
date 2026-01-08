@@ -18,6 +18,8 @@
 #define EMPTY_ROOM 0
 #define TREASURE_ROOM 1
 #define BATTLE_ROOM 2
+#define BOSS_ROOM 3 
+
 #define MAX_GOLD_PER_CHEST 4
 
 #define TREASURE_ROOM_CANSE 15
