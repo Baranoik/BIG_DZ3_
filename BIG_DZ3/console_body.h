@@ -9,6 +9,8 @@
 #include"entitys.h"
 #include"self_stat.h"
 #include"output_config.h"
+#include "quest_config.h"
+#include "quest_dungeon.h"
 
 extern bool Stroge_flag;
 
@@ -77,6 +79,28 @@ namespace State{
 //                                                 если вводить неправильно будет злится и краснеть)
   void menu();
 
+
+
+  //                                                 новые методы для системы квестов
+  //                                                 start_quest - запуск выбранного квеста
+  void start_quest(QuestType type);
+  
+  //                                                 process_quest_reward - обработка награды после квеста
+  void process_quest_reward(QuestType type, std::string result);
+  
+  //                                                 check_game_over - проверка условий поражения
+  bool check_game_over();
+  
+  //                                                 final_victory - экран финальной победы
+  void final_victory();
+  
+  //                                                 update_shop_after_quest - обновление магазина
+  void update_shop_after_quest();
+  
+  //                                                 check_victory - проверка победы (босс убит)
+  bool check_victory();  
+
+  void game_over_screen();
 };
 
 

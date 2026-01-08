@@ -87,4 +87,18 @@ public:
   static Room generate_boss_room(int avg_level);  
 };
 
+
+/*
+                                                   Отображение плашки комнаты
+                                                   ├─ отображение плашки комнаты
+                                                   ├─ форматирование под OUTPUT_WIDTH
+                                                   ├─ цветовая схема через SETUP_BASE_COLOR
+                                                   ❘
+                                                   ├─ показывает тип комнаты
+                                                   ├─ описание
+                                                   ├─ сложность (для боевых)
+                                                   └─ количество врагов
+*/
+void show_room_banner(int room_type, const std::string& description, double total_difficulty, int enemy_count) ;
+
 #endif // ROOM_GENERATOR_H_

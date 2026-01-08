@@ -22,7 +22,7 @@ void State::self_review(){
   std::string gold_str = std::to_string(PLAYER.get_gold());
   gold_str.insert(0, LENGHT_OF_MAX_PLAER_GOLD_STR - gold_str.size(),'0');
   gold_str = " " + gold_str;
-  gold_str.insert(0, OUTPUT_WIDTH - (LENGHT_OF_MAX_PLAER_GOLD_STR + 3),'=');
+  gold_str.insert(0, OUTPUT_WIDTH - (LENGHT_OF_MAX_PLAER_GOLD_STR + GOLD_OUTPUT_CRUTCH),'=');
   std::cout<<gold_str << "$=\n";
 
   std::cout<<"=================================="<<"\n\n";
@@ -296,7 +296,7 @@ void State::shop() {
   std::string gold_str = std::to_string(PLAYER.get_gold());
   gold_str.insert(0, LENGHT_OF_MAX_PLAER_GOLD_STR - gold_str.size(),'0');
   gold_str = " " + gold_str;
-  gold_str.insert(0, OUTPUT_WIDTH - (LENGHT_OF_MAX_PLAER_GOLD_STR + 3),'=');
+  gold_str.insert(0, OUTPUT_WIDTH - (LENGHT_OF_MAX_PLAER_GOLD_STR + GOLD_OUTPUT_CRUTCH),'=');
   std::cout<<gold_str << "$=\n";
 
   for (size_t i = 0; i < shop_heroes.size(); i++) {
@@ -518,7 +518,7 @@ input = State::cin();
     SAD
     std::cout
       <<"=================================="<<"\n"
-      <<"=======     ( ∎ ⌈⌉ ∎ )     ======="<<"\n"
+      <<"=======      ∵▛ ^^ ▜∵      ======="<<"\n"
       <<"==== -Bye plaer,i'll miss you ===="<<"\n";
     ANCOLORING
     SPACE
@@ -536,18 +536,244 @@ input = State::cin();
 
 
 
-void State::quest_selection(){};
-/*
-int main(){
-
-  Hero* s = new Hero();
-  PLAYER.set(s);
-  
-  Hero* s2 = new Hero();
-  PLAYER.set(s2);
-  
-  s2->lv_up(0);
-
-  State::start_skrin();
+bool State::check_game_over() {
+    bool has_living_heroes = false;
+    bool can_buy_new = false;
+    
+    for (int i = 1; i <= SQUAD_SIZE; i++) {
+        Hero* hero = PLAYER.get_squad(i);
+        if (hero != nullptr && hero->get_curent_hp() > 0) {
+            has_living_heroes = true;
+        }
+    }
+    
+    if (PLAYER.get_gold() >= BASE_HER0_PRICE) {
+        can_buy_new = true;
+    }
+    
+    return !has_living_heroes && !can_buy_new;
 }
-*/
+
+void State::game_over_screen() {
+    SAD;
+    std::cout << "\n==================================\n";
+    std::cout << "===         GAME OVER          ===\n";
+    std::cout << "==================================\n";
+    std::cout << "No heroes left and no gold...    =\n";
+    std::cout << "Your adventure ends here.        =\n";
+    std::cout << "==================================\n";
+    std::cout << "Press any key to exit...         =\n";
+    std::cout << "==================================\n";
+    
+    State::cin();
+    exit(0);
+}
+
+bool State::check_victory() {
+    static bool final_boss_defeated = false;
+    return final_boss_defeated;
+}
+
+void State::final_victory() {
+    SETUP_BASE_COLOR;
+    std::cout << "\n==================================\n";
+    std::cout << "===        VICTORY!            ===\n";
+    std::cout << "==================================\n";
+    std::cout << "You have defeated the dragon!    =\n";
+    std::cout << "The kingdom is saved!            =\n";
+    std::cout << "==================================\n";
+    std::cout << "Thank you for playing!           =\n";
+    std::cout << "Press any key to exit...         =\n";
+    std::cout << "==================================\n";
+    
+    State::cin();
+    exit(0);
+}
+
+void State::update_shop_after_quest() {
+  Stroge_flag = 1;
+}
+
+void State::start_quest(QuestType type) {
+    QuestConfigs configs;
+    const QuestConfig& config = configs.get_config(static_cast<int>(type));
+    
+    //                                                 экран начала квеста
+    SETUP_BASE_COLOR;
+    std::cout << "\n==================================\n";
+    std::cout << "Starting: " << config.name << "\n";
+    std::cout << config.description << "\n";
+    std::cout << "Rooms: " << config.room_count << "\n";
+    std::cout << "Reward: " << config.full_gold_reward << " gold\n";
+    std::cout << "==================================\n";
+    SPACE
+    SAD
+    std::cout << "== ♪ ♫ ♬ ♩ ♪ ♫ ♬ ♩ ♪ ♫ ♬ ♩ ♪ ♫ ♬ ==\n";
+    //                                                 короткая пауза перед началом
+    system("sleep 4");
+    SETUP_BASE_COLOR
+    //                                                 создание и запуск подземелья
+    QuestDungeon dungeon(type);
+    std::string result = dungeon.run();
+    
+    //                                                 обработка награды
+    process_quest_reward(type, result);
+}
+
+void State::process_quest_reward(QuestType type, std::string result) {
+    QuestConfigs configs;
+    const QuestConfig& config = configs.get_config(static_cast<int>(type));
+    
+    SETUP_BASE_COLOR;
+    std::cout << "\n==================================\n";
+    std::cout << "QUEST COMPLETE!\n";
+    
+    if (result == "победа") {
+        //                                                 полная награда за победу
+        int reward = config.full_gold_reward;
+        PLAYER.gold_p(reward);
+        QuestConfigs::mark_quest_completed();
+        
+        std::cout << "Full reward: " << reward << " gold\n";
+        
+        //                                                 проверка финальной победы
+        if (config.is_final_boss) {
+            final_victory();
+            return;
+        }
+        
+    } else if (result == "отступил") {
+        //                                                 частичная награда при отступлении
+        int reward = config.full_gold_reward * config.partial_gold_mult / 100;
+        PLAYER.gold_p(reward);
+        std::cout << "Partial reward: " << reward << " gold\n";
+        
+    } else { // поражение
+        std::cout << "No reward - defeat!\n";
+    }
+    
+    //                                                 обновление магазина
+    update_shop_after_quest();
+    
+    //                                                 возврат в меню
+    std::cout << "Press any key to continue...\n";
+    std::cout << "==================================\n";
+    State::cin();
+    State::menu();
+}
+
+void State::quest_selection() {
+    //                                                 проверка поражения
+    if (check_game_over()) {
+        game_over_screen();
+        return;
+    }
+    
+    //                                                 проверка победы
+    if (check_victory()) {
+        final_victory();
+        return;
+    }
+    
+    SETUP_BASE_COLOR;
+    
+    //                                                 заголовок меню квестов
+    std::cout << "==================================\n";
+    std::cout << "===        QUESTS              ===\n";
+    
+    //                                                 информация о прогрессе
+    std::string progress = "Completed: " + 
+                          std::to_string(QuestConfigs::get_completed_count()) + " ";
+    progress.resize(OUTPUT_WIDTH, '=');
+    std::cout << progress << "\n";
+    
+    std::cout << "==================================\n\n";
+    
+    //                                                 автоматическое заполнение меню из конфигов
+    QuestConfigs configs;
+    int available_count = 0;
+    
+    for (int i = 0; i < configs.get_quest_count(); i++) {
+        const QuestConfig& quest = configs.get_config(i);
+        bool is_available = configs.is_quest_available(i);
+        
+        //                                                 формирование строки квеста
+        std::string line;
+        
+        //                                                 маркер доступности: ▶ для доступных, ▷ для заблокированных
+        if (is_available) {
+            line = "▶ [" + std::to_string(available_count + 1) + "] ";
+            available_count++;
+        } else {
+            line = "▷ [ ] ";
+        }
+        
+        //                                                 основная информация о квесте
+        line += quest.name + " - ";
+        line += std::to_string(quest.room_count) + " rooms, ";
+        line += std::to_string(quest.full_gold_reward) + "g";
+        
+        //                                                 дополнительная информация для заблокированных квестов
+        if (!is_available) {
+            line += " (need " + std::to_string(quest.unlock_requirement) + 
+                   " completed)";
+        }
+        
+        //                                                 маркер финального квеста
+        if (quest.is_final_boss) {
+            line += " [FINAL]";
+        }
+        
+        //                                                 выравнивание строки
+        line += " ";
+        if (line.length() < OUTPUT_WIDTH) {
+            line.resize(OUTPUT_WIDTH, '=');
+        } else {
+            line = line.substr(0, OUTPUT_WIDTH - 3) + "...";
+        }
+        
+        std::cout << line << "\n";
+    }
+    
+    //                                                 разделитель и инструкции
+    std::cout << "\n==================================\n";
+    
+    if (available_count > 0) {
+        std::cout << "Choose quest (1-" << available_count << ")\n";
+    } else {
+        std::cout << "No quests available!\n";
+    }
+    
+    std::cout << "Press 'm' to return to menu\n";
+    std::cout << "==================================\n";
+    
+    //                                                 обработка выбора игрока
+    char choice = State::cin();
+    
+    //                                                 возврат в главное меню
+    if (choice == 'm' || choice == 'M') {
+        State::menu();
+        return;
+    }
+    
+    //                                                 выбор номера квеста
+    if (choice >= '1' && choice <= '9') {
+        int quest_index = choice - '1';
+        
+        //                                                 поиск выбранного доступного квеста
+        int available_index = 0;
+        for (int i = 0; i < configs.get_quest_count(); i++) {
+            if (configs.is_quest_available(i)) {
+                if (available_index == quest_index) {
+                    start_quest(static_cast<QuestType>(i));
+                    return;
+                }
+                available_index++;
+            }
+        }
+    }
+    
+    //                                                 неверный ввод - повтор меню
+    GAME_MESSAGE("Invalid choice !");
+    State::quest_selection();
+}

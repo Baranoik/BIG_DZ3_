@@ -8,7 +8,7 @@ RoomConfigs RoomGenerator::room_configs;
 
 std::vector<EnemyType> RoomGenerator::generate_enemies(int avg_level,  bool is_boss_room) {
   std::vector<EnemyType> enemies;
-  double max_difficulty = avg_level * SQUAD_SIZE;
+  double max_difficulty = avg_level * POTUZNOST;
   double current_difficulty = 0.0;
 
 
@@ -80,11 +80,11 @@ std::vector<EnemyType> RoomGenerator::generate_enemies(int avg_level,  bool is_b
   int enemies_generated = 0;
 
   while (enemies_generated < max_enemies && current_difficulty < max_difficulty) {
-    //                                                 генерируем число от 1 до avg_level
+//                                                 генерируем число от 1 до avg_level
     std::uniform_int_distribution<> level_dist(last_generated_value, avg_level);
     int target_value = level_dist(generator_gen);
     
-    //                                                 ищем врага с ближайшей сложностью к target_value
+//                                                 ищем врага с ближайшей сложностью к target_value
     EnemyType best_match = current_enemy;
     double best_diff = 100.0;
     double best_enemy_diff = current_enemy_diff;
@@ -93,7 +93,7 @@ std::vector<EnemyType> RoomGenerator::generate_enemies(int avg_level,  bool is_b
       const EnemyStats& stats = Enemy::get_enemy_stats(enemy_type);
       double enemy_diff = stats.difficulty;
         
-        //                                                 разница между сложностью врага и целевым значением
+//                                                 разница между сложностью врага и целевым значением
       double diff = enemy_diff - target_value;
       if (diff < 0) diff = -diff;
         
@@ -107,7 +107,7 @@ std::vector<EnemyType> RoomGenerator::generate_enemies(int avg_level,  bool is_b
       }
     }
     
-    //                                                 проверяем, можем ли добавить этого врага
+//                                                 проверяем, можем ли добавить этого врага
     if (current_difficulty + best_enemy_diff <= max_difficulty) {
       enemies.push_back(best_match);
       current_difficulty += best_enemy_diff;
@@ -117,11 +117,10 @@ std::vector<EnemyType> RoomGenerator::generate_enemies(int avg_level,  bool is_b
       current_enemy_diff = best_enemy_diff;
     }
     else {
-      break; // если не можем добавить, прекращаем
+      break;
     }
     
-    //                                                 если достигли лимита сложности, останавливаемся
-    if (current_difficulty >= max_difficulty * 0.8) {
+    if (current_difficulty >= max_difficulty ) {
       break;
     }
   }
@@ -134,16 +133,7 @@ std::vector<EnemyType> RoomGenerator::generate_enemies(int avg_level,  bool is_b
 return enemies;
 }
 
-/*                                                 Отображение плашки комнаты
-                                                   ├─ отображение плашки комнаты
-                                                   ├─ форматирование под OUTPUT_WIDTH
-                                                   ├─ цветовая схема через SETUP_BASE_COLOR
-                                                   ❘
-                                                   ├─ показывает тип комнаты
-                                                   ├─ описание
-                                                   ├─ сложность (для боевых)
-                                                   └─ количество врагов
-*/
+
 void show_room_banner(int room_type, const std::string& description, double total_difficulty, int enemy_count) {
   SETUP_BASE_COLOR;
   std::cout << "\n==================================\n";
@@ -176,7 +166,6 @@ void show_room_banner(int room_type, const std::string& description, double tota
   std::cout << "==================================\n";
   system("sleep 1");
 }
-
 
 Room RoomGenerator::generate_room(int room_type, int avg_level) {
   Room room;

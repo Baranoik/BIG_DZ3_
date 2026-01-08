@@ -5,36 +5,11 @@
 #include "batle.h"
 #include "room_config.h"
 #include "room_generator.h"
+#include "quest_config.h"
+#include "quest_dungeon.h"
 #include <iostream>
 #include <vector>
 
-
-//=================================================
-//                                           демо боя
-/*
-void demo_battle() {
-  SETUP_BASE_COLOR;
-  
-  std::cout << "\n==================================\n";
-  std::cout << "===   BATTLE DEMONSTRATION    ===\n";
-  std::cout << "==================================\n\n";
-  
-  // Создаем тестовых врагов
-  std::vector<Enemy*> enemies;
-  enemies.push_back(new Enemy(RAT));
-  enemies.push_back(new Enemy(WOLF));
-  
-  std::cout << "Press Enter to start battle demonstration...";
-  std::cin.ignore();
-  
-  // Запускаем бой
-  batle(enemies);
-  
-  // Очистка
-  for (auto enemy : enemies) {
-    delete enemy;
-  }
+int main(){
+  State::start_skrin();
 }
-*/
-//=================================================
-//                                           основная программа

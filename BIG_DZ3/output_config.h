@@ -9,7 +9,8 @@
 #define SAD std::cout<<"\033[34m";
 //                                                 сборос к обычным настройкам
 #define ANCOLORING std::cout<<"\033[0m";
-//                                                 обработчик ошибок
+
+#define GOLD_OUTPUT_CRUTCH 3
 
 #define OUTPUT_WIDTH 34
 #define BASE_MESAGE_SPASE_PADING 2
@@ -18,6 +19,7 @@
 #define LENGHT_OF_MAX_PLAER_GOLD_STR 5
 #define LENGHT_OF_MAX_HERO_INT_STR 3
 
+//                                                 обработчик ошибок
 #define ERROR(txt) \
     do { \
         ERROR_COLOR; \

@@ -111,7 +111,7 @@ void Hero::apply_growth_stats() {
 
 std::vector<double> Hero::calculate_ability_effects() const {
     const Ability& ability = get_ability();
-    std::vector<double> result(13, 0.0);
+    std::vector<double> result(EEF_MESSAGE_LENGTH, 0.0);
     
     // Вычисляем все параметры с учетом уровня
     result[DMG_MULT_BASE] = ability.get_param(DMG_MULT_BASE) + 
@@ -188,7 +188,7 @@ void Hero::print_ability_info() const {
     // Формируем детальную информацию через цикл for с switch
     std::vector<std::string> effect_details;
     
-    for (int i = 0; i < 13; i++) {
+    for (int i = 0; i < EEF_MESSAGE_LENGTH; i++) {
         double value = effects[i];
         
         switch (i) {
@@ -515,73 +515,3 @@ void Enemy::print_short() {
   info.resize(OUTPUT_WIDTH, '=');
   std::cout << info << "\n";
 }
-
-//=================================================
-//                                            tests
-/*
-int main(){
-  Hero sss;
-  sss.lv_up(0);
-  Hero ssss;
-  ssss.lv_up(0);
-  ssss.lv_up(0);
-  Hero s;
-  Hero s2;
-  std::cout<< sss.get_name() << "\t"<< sss.get_str_role() << "\tlv- " << sss.get_level() <<"\n"
-  << ssss.get_name() << "\t"<< ssss.get_str_role() << "\tlv- " << ssss.get_level() <<"\n"
-  << s.get_name() << "\t"<< s.get_str_role() << "\tlv- " << s.get_level() << "\n"
-  << BASE.size() << "\n";
-
-  SPACE
-  ssss.print(true);
-
-  std::cout << "\n=== ENEMY SYSTEM DEMONSTRATION ===\n\n";
-  
-  //                                                 создание врагов разных типов
-  Enemy rat(RAT);
-  std::cout << "Rat (Difficulty 0.5):\n";
-  rat.print(false);
-  
-  std::cout << "\n";
-  
-  Enemy wolf(WOLF);
-  std::cout << "Wolf (Difficulty 1.0):\n";
-  wolf.print(false);
-  
-  std::cout << "\n";
-  
-  Enemy zombie(ZOMBIE);
-  std::cout << "Zombie (Difficulty 2.0):\n";
-  zombie.print(true);
-  
-  std::cout << "\n";
-  
-  Enemy dragon(DRAGON_BOSS);
-  std::cout << "Dragon Boss (Difficulty 10.0):\n";
-  dragon.print(true);
-  
-  std::cout << "\n=== SHORT FORMAT DEMO ===\n\n";
-  
-  //                                                 демонстрация короткого формата
-
-  s.print_short();
-  sss.print_short();
-  ssss.print_short();
-  s2.print_short();
-  SPACE
-  rat.print_short();
-  wolf.print_short();
-  zombie.print_short();
-  dragon.print_short();
-  
-  //                                                 проверка геттеров
-  std::cout << "\n=== GETTERS TEST ===\n";
-  std::cout << "Dragon name: " << dragon.get_name() << "\n";
-  std::cout << "Dragon difficulty: " << dragon.get_difficulty() << "\n";
-  std::cout << "Dragon is boss: " << (dragon.get_is_boss() ? "YES" : "NO") << "\n";
-  std::cout << "Dragon HP: " << dragon.get_curent_hp() << "/" << dragon.get_max_hp() << "\n";
-  std::cout << "Dragon damage: " << dragon.get_damage() << "\n";
-  
-  return 0;
-}
-*/
