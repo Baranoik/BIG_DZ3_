@@ -283,6 +283,9 @@ class Enemy : public Entity {
     return enemy_configs.getStats(static_cast<int>(type));
   }
 
+  static int get_enemy_configs_count() {
+    return enemy_configs.get_configs_size();
+  }
 //                                                 just getter
   EnemyType get_type();
 //                                                 just getter

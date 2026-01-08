@@ -3,13 +3,15 @@
 #include "console_body.h"
 #include "self_stat.h"
 #include "batle.h"
+#include "room_config.h"
+#include "room_generator.h"
 #include <iostream>
 #include <vector>
 
 
 //=================================================
 //                                           демо боя
-
+/*
 void demo_battle() {
   SETUP_BASE_COLOR;
   
@@ -33,39 +35,6 @@ void demo_battle() {
     delete enemy;
   }
 }
-
+*/
 //=================================================
 //                                           основная программа
-
-int main() {
-  
-  // Инициализация игрока
-  PLAYER.get_player();
-  
-  // Создаем пару тестовых героев
-  Hero* hero1 = new Hero();
-  Hero* hero2 = new Hero();
-  Hero* hero3 = new Hero();
-  hero2->lv_up(0);
-    hero2->lv_up(0);
-      hero2->lv_up(0);
-        hero2->lv_up(0);
-          hero2->lv_up(0);
-            hero2->lv_up(0);
-              hero2->lv_up(0);  
-              hero2->lv_up(0);
-    hero2->lv_up(0);
-      hero2->lv_up(0);
-        hero2->lv_up(0);
-          hero2->lv_up(0);
-            hero2->lv_up(0);
-              hero2->lv_up(0);
-
-  PLAYER.set(hero1);
-  PLAYER.set(hero2);
-  
-  // Запускаем стартовый экран
-  demo_battle();
-  State::menu();
-  return 0;
-}

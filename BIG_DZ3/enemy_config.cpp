@@ -120,8 +120,3 @@ const EnemyStats& EnemyConfigs::getStats(int enemyIndex) const {
     };
     return default_stats;
 }
-
-//                                                 количество типов врагов
-int EnemyConfigs::getEnemyCount() const {
-    return static_cast<int>(configs.size());
-}

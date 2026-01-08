@@ -14,6 +14,17 @@
 #define NAME_LENGH 15
 
 //                                                 =============================================
+//                                                                                       комнаты
+#define EMPTY_ROOM 0
+#define TREASURE_ROOM 1
+#define BATTLE_ROOM 2
+#define MAX_GOLD_PER_CHEST 4
+
+#define TREASURE_ROOM_CANSE 15
+#define BATTLE_ROOM_CANSE 75
+
+
+//                                                 =============================================
 
 #define DEFENSE_MULTIPLIER 1.5
 #define BASE_DEFENSE_MULTIPLIER 1.0

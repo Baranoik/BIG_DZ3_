@@ -23,13 +23,18 @@ struct EnemyStats {
 //                                                 !! думаю добавить сюда спец абилки в будующем (нет)
 class EnemyConfigs {
 private:
-    std::vector<EnemyStats> configs;
+  std::vector<EnemyStats> configs;
     
 public:
-    EnemyConfigs();
+  EnemyConfigs();
     
-    const EnemyStats& getStats(int enemyIndex) const;
-    int getEnemyCount() const;
+  const EnemyStats& getStats(int enemyIndex) const;
+
+  int get_configs_size() const {
+    return static_cast<int>(configs.size());
+  };
+
+
 };
 
 //                                                 список 
