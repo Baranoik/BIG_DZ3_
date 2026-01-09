@@ -2,6 +2,25 @@
 #define CONSTANS_H_
 
 
+#define GAME_EXIT_CHOISE 'x'
+#define SHOP_CHOISE '1'
+#define SELECT_A_QUEST_CHOISE '2'
+#define MY_SQUAD_CHOISE '3'
+
+#define HEAL_CHOISE 'h'
+#define REPLACE_CHOISE 'r'
+#define INFO_CHOISE 'i'
+#define REMUVE_CHOISE 'f'
+
+
+#define BUY_CHOISE 'b'
+#define SWAP_CHOISE 's'
+
+#define _CHOISE ''
+#define _CHOISE ''
+#define _CHOISE ''
+
+
 #define BASE_HER0_PRICE 100
 #define SWAP_PRICE 50
 #define LENGHT_OF_STORE_CHOICE 4

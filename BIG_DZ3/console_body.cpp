@@ -50,7 +50,7 @@ void State::self_review(){
   std::cout<< "==================================\n";
   std::cout<< "Press 'h' + number to heal ($) ===\n";
   std::cout<< "Press 'r' + num1 num2 to move ====\n";
-  std::cout<< "Press 'i' + number to inspect ====\n";
+  std::cout<< "Press 'i' + number info       ====\n";
   std::cout<< "Press 'f' + number to remove  ====\n";
   std::cout<< "= Press any other key to return  =\n";
   std::cout<< "==================================\n";
@@ -58,7 +58,7 @@ void State::self_review(){
   char input_char = State::cin();
   
   switch (input_char) {
-    case 'h': {
+    case HEAL_CHOISE: {
     
       char number_char = State::cin();
       
@@ -106,7 +106,7 @@ void State::self_review(){
       break;
     }
       
-    case 'r': {
+    case REPLACE_CHOISE: {
       char num1_char = State::cin();
       
       SPACE
@@ -175,7 +175,7 @@ void State::self_review(){
       break;
     }
     
-    case 'i': {
+    case INFO_CHOISE: {
       char number_char = State::cin();
       
       if (number_char < '1' || number_char > '9') {
@@ -211,7 +211,7 @@ void State::self_review(){
       break;
     }
   
-    case 'f': {
+    case REMUVE_CHOISE: {
       char number_char = State::cin();
 
       if (number_char < '1' || number_char > '9') {
@@ -321,7 +321,7 @@ void State::shop() {
   std::cout << "==================================\n"
             << "Press 'b' + number to buy a hero =\n"
             << "Press 's' to swap heroes =========\n"
-            << "Press 'i' + number to inspect ====\n"
+            << "Press 'i' + number - info     ====\n"
             << "= Press any other key to return  =\n";
   
   char input = State::cin();
@@ -329,7 +329,7 @@ void State::shop() {
   SETUP_BASE_COLOR
 
   switch (input) {
-    case 'b': {
+    case BUY_CHOISE: {
       char number_char = State::cin();
       
       if (number_char < '1' || number_char > '9') {
@@ -383,7 +383,7 @@ void State::shop() {
       break;
     }
       
-    case 's': {
+    case SWAP_CHOISE: {
       if (PLAYER.get_gold() >= SWAP_PRICE) {
         PLAYER.gold_m(SWAP_PRICE);
         
@@ -407,7 +407,7 @@ void State::shop() {
       break;
     }
     
-    case 'i': {
+    case INFO_CHOISE: {
       char number_char = State::cin();
       
       if (number_char < '1' || number_char > '9') {
@@ -531,22 +531,22 @@ void State::menu() {
     SPACE;
 
     switch (input) {
-      case '1': {
+      case SHOP_CHOISE: {
         shop();
         break;
       }
         
-      case '2': {
+      case SELECT_A_QUEST_CHOISE: {
         quest_selection();
         break;
       }
         
-      case '3': {
+      case MY_SQUAD_CHOISE: {
         self_review();
         break;
       }
         
-      case 'x': {
+      case GAME_EXIT_CHOISE: {
         SAD;
         std::cout
           << "==================================" << "\n"
@@ -623,29 +623,26 @@ void State::final_victory() {
 }
 
 void State::start_quest(QuestType type) {
-    QuestConfigs configs;
-    const QuestConfig& config = configs.get_config(static_cast<int>(type));
-    
-    //                                                 экран начала квеста
-    SETUP_BASE_COLOR;
-    std::cout << "\n==================================\n";
-    std::cout << "Starting: " << config.name << "\n";
-    std::cout << config.description << "\n";
-    std::cout << "Rooms: " << config.room_count << "\n";
-    std::cout << "Reward: " << config.full_gold_reward << " gold\n";
-    std::cout << "==================================\n";
-    SPACE
-    SAD
-    std::cout << "== ♪ ♫ ♬ ♩ ♪ ♫ ♬ ♩ ♪ ♫ ♬ ♩ ♪ ♫ ♬ ==\n";
-    //                                                 короткая пауза перед началом
-    system("sleep 4");
-    SETUP_BASE_COLOR
-    //                                                 создание и запуск подземелья
-    QuestDungeon dungeon(type);
-    char result = dungeon.run();
-    
-    //                                                 обработка награды
-    process_quest_reward(type, result);
+  QuestConfigs configs;
+  const QuestConfig& config = configs.get_config(static_cast<int>(type));
+  
+  SETUP_BASE_COLOR;
+  std::cout << "\n==================================\n";
+  std::cout << "Starting: " << config.name << "\n";
+  std::cout << config.description << "\n";
+  std::cout << "Rooms: " << config.room_count << "\n";
+  std::cout << "Reward: " << config.full_gold_reward << " gold\n";
+  std::cout << "==================================\n";
+  
+  SPACE
+  SAD
+  std::cout << "== ♪ ♫ ♬ ♩ ♪ ♫ ♬ ♩ ♪ ♫ ♬ ♩ ♪ ♫ ♬ ==\n";
+  system("sleep 3");
+  SETUP_BASE_COLOR
+  QuestDungeon dungeon(type);
+  char result = dungeon.run();
+  
+  process_quest_reward(type, result);
 }
 
 void State::process_quest_reward(QuestType type, char result) {
@@ -708,7 +705,7 @@ void State::quest_selection() {
   
   //                                                 заголовок меню квестов
   std::cout << "==================================\n";
-  std::cout << "===        QUESTS              ===\n";
+  std::cout << "===          QUESTS            ===\n";
   
   //                                                 информация о прогрессе
   std::string progress = "Completed: " + 
@@ -765,15 +762,11 @@ void State::quest_selection() {
     std::cout << "No quests available!\n";
   }
   
-  std::cout << "Press 'm' to return to menu\n";
+  std::cout << "Press any to return to menu\n";
   std::cout << "==================================\n";
   
   char choice = State::cin();
-  
-  if (choice == 'm' || choice == 'M') {
-    SPACE
-    return;
-  }
+
   
   if (choice >= '1' && choice <= '9') {
     int quest_index = choice - '1';
@@ -785,12 +778,18 @@ void State::quest_selection() {
           start_quest(static_cast<QuestType>(i));
           return;
         }
+        else{
+          GAME_MESSAGE("Invalid choice !");
+          SPACE
+          State::quest_selection();
+        }
         available_index++;
       }
     }
   }
+  else{
+    SPACE
+    return;
+  }
   
-  GAME_MESSAGE("Invalid choice !");
-  SPACE
-  State::quest_selection();
 }

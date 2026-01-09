@@ -134,15 +134,21 @@ return enemies;
 }
 
 
-void show_room_banner(int room_type, const std::string& description, double total_difficulty, int enemy_count) {
+void show_room_banner(int room_type, const std::string& description, double total_difficulty, int enemy_count, bool is_boss_room = false) {
   SETUP_BASE_COLOR;
   std::cout << "\n==================================\n";
+  
+  if (is_boss_room) {
+    GAME_MESSAGE("!!! BOSS BATTLE !!!");
+    return;
+  }
   
   std::string room_type_str;
   switch(room_type) {
     case EMPTY_ROOM: room_type_str = "Empty Room"; break;
     case TREASURE_ROOM: room_type_str = "Treasure Room"; break;
     case BATTLE_ROOM: room_type_str = "Battle Room"; break;
+    default: room_type_str = "Unknown Room"; break;
   }
   
   std::string type_line = room_type_str + " ";
@@ -153,11 +159,11 @@ void show_room_banner(int room_type, const std::string& description, double tota
   desc_line.resize(OUTPUT_WIDTH, '=');
   std::cout << desc_line << "\n";
   
+  std::string diff_line = "Difficulty: " + std::to_string(total_difficulty) + " ";
+  diff_line.resize(OUTPUT_WIDTH, '=');
+  std::cout << diff_line << "\n";
+  
   if (room_type == BATTLE_ROOM) {
-    std::string diff_line = "Difficulty: " + std::to_string(total_difficulty) + " ";
-    diff_line.resize(OUTPUT_WIDTH, '=');
-    std::cout << diff_line << "\n";
-      
     std::string enemy_line = "Enemies: " + std::to_string(enemy_count) + " ";
     enemy_line.resize(OUTPUT_WIDTH, '=');
     std::cout << enemy_line << "\n";
@@ -179,6 +185,9 @@ Room RoomGenerator::generate_room(int room_type, int avg_level) {
   bool is_boss_room = (room_type == BOSS_ROOM);
   room.is_boss_room = is_boss_room;
   
+  
+  show_room_banner(room_type, room.description, room.total_difficulty, room.enemies.size(), is_boss_room);
+
   if (room.has_enemies) {
     room.enemies = generate_enemies(avg_level, is_boss_room);
     room.total_difficulty = 0.0;
@@ -191,14 +200,8 @@ Room RoomGenerator::generate_room(int room_type, int avg_level) {
     
     if (is_boss_room) {
       const EnemyStats& boss_stats = Enemy::get_enemy_stats(room.enemies[0]);
-      
       GAME_MESSAGE("!!! BOSS BATLE !!!");
-
     } 
-    
-    else {
-      show_room_banner(room_type, room.description, room.total_difficulty, room.enemies.size());
-    }
     
     std::vector<Enemy*> battle_enemies;
     for (EnemyType enemy_type : room.enemies) {
@@ -215,7 +218,7 @@ Room RoomGenerator::generate_room(int room_type, int avg_level) {
     room.enemies.clear();
     room.total_difficulty = 0.0;
   }
-  
+
   if (room.has_treasure || is_boss_room) {
     std::uniform_int_distribution<> gold_dist(config.min_gold, config.max_gold);
     room.gold_reward = gold_dist(generator_gen);
@@ -226,19 +229,12 @@ Room RoomGenerator::generate_room(int room_type, int avg_level) {
     
     if (is_boss_room) {
       GAME_MESSAGE("! BOSS  FALLEN !");
-    } 
-    
-    else {
+    } else {
       std::cout << "Found " << room.gold_reward << " gold!\n";
     }
     std::cout << "==================================\n";
     system("sleep 1");
   } 
-  
-  else if (!room.has_enemies) {
-    room.gold_reward = 0;
-    show_room_banner(room_type, room.description, 0, 0);
-  }
   
   return room;
 }

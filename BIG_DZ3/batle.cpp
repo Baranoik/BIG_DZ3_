@@ -42,6 +42,7 @@ Enemy* Batle_system::select_enemy_target() const {
 //=================================================
 //                            apply_ability_effects
 /// тут еще можно сокротить
+
 void Batle_system::apply_ability_effects(Hero* hero, std::vector<double>& effects) {
   if (effects.empty()) {
     GAME_MESSAGE("Ability failed !");
