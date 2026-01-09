@@ -24,7 +24,7 @@ int Batle_system::calculate_damage(double base_damage, int armor, bool is_defend
 }
 
 //=================================================
-//                                       select_enemy_target
+//                              select_enemy_target
 
 Enemy* Batle_system::select_enemy_target() const {
   std::vector<Enemy*> living_enemies;
@@ -40,8 +40,8 @@ Enemy* Batle_system::select_enemy_target() const {
 }
 
 //=================================================
-//                                  apply_ability_effects
-
+//                            apply_ability_effects
+/// тут еще можно сокротить
 void Batle_system::apply_ability_effects(Hero* hero, std::vector<double>& effects) {
   if (effects.empty()) {
     GAME_MESSAGE("Ability failed !");
@@ -70,7 +70,6 @@ void Batle_system::apply_ability_effects(Hero* hero, std::vector<double>& effect
       int targets = std::min(static_cast<int>(target_count), 
                             static_cast<int>(living_enemies.size()));
       
-      // Рассчитываем урон
       double base_damage = hero->get_damage();
       double ability_damage = base_damage * (dmg_mult / 100.0);
       
@@ -96,7 +95,7 @@ void Batle_system::apply_ability_effects(Hero* hero, std::vector<double>& effect
           ally->get_curent_hp() < ally->get_max_hp() && !healed) {
         
         int final_heal = static_cast<int>(heal_amount);
-        ally->take_damage(-final_heal); // Отрицательный урон = лечение
+        ally->take_damage(-final_heal); // ....
         GAME_MESSAGE("Ally healed!");
         healed = true;
         break;
@@ -104,7 +103,6 @@ void Batle_system::apply_ability_effects(Hero* hero, std::vector<double>& effect
     }
     
     if (!healed) {
-      // 11: SELF_HEAL_BASE - самолечение
       if (effects.size() > SELF_HEAL_BASE && effects[SELF_HEAL_BASE] >= 1) {
         double self_heal = effects[SELF_HEAL_BASE];
         int final_self_heal = static_cast<int>(self_heal);
@@ -492,6 +490,7 @@ void Batle_system::run(std::vector<Enemy*> enemies) {
     std::cout << "==================================\n";
     
     GAME_MESSAGE("All heroes fallen!");
+    return;
   }
   
   std::string sleep_cmd = "sleep ";

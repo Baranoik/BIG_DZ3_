@@ -27,6 +27,7 @@ void State::self_review(){
 
   std::cout<<"=================================="<<"\n\n";
 
+
   for(int i = 1 ; i <= SQUAD_SIZE; i++ ){
     if (PLAYER.get_squad(i) != nullptr){
       
@@ -46,7 +47,6 @@ void State::self_review(){
     std::cout << "You got no heros in you're squad =\n";
   }
     
-
   std::cout<< "==================================\n";
   std::cout<< "Press 'h' + number to heal ($) ===\n";
   std::cout<< "Press 'r' + num1 num2 to move ====\n";
@@ -62,6 +62,12 @@ void State::self_review(){
     
       char number_char = State::cin();
       
+      if (PLAYER.get_gold() < HEAL_PRICE) {
+        GAME_MESSAGE("Soory you have not enough gold !");
+        State::self_review();
+        break;
+      }
+
       if (number_char < '1' || number_char > '9') {
         GAME_MESSAGE("Invalid input - Enter number !");
         State::self_review();
@@ -81,12 +87,6 @@ void State::self_review(){
         break;
       }
       
-      if (PLAYER.get_gold() < HEAL_PRICE) {
-        GAME_MESSAGE("Not enough gold ");
-        State::self_review();
-        break;
-      }
-      
       Hero* hero = PLAYER.get_squad(hero_num);
       
       PLAYER.gold_m(HEAL_PRICE);
@@ -96,6 +96,12 @@ void State::self_review(){
 
       system("sleep 1");
       
+      if (PLAYER.get_gold() < HEAL_PRICE){
+        for(int i = 1; i < SQUAD_SIZE; i++){
+          if(!(PLAYER.get_squad(i)->get_curent_hp() > 0)){PLAYER.remove(i);}
+        }
+      }
+
       State::self_review();
       break;
     }
@@ -206,86 +212,89 @@ void State::self_review(){
     }
   
     case 'f': {
-  char number_char = State::cin();
-  
-  if (number_char < '1' || number_char > '9') {
-    GAME_MESSAGE("Invalid input - Enter number !");
-    State::self_review();
-    break;
-  }
-  
-  int hero_num = number_char - '0';
-  
-  if (hero_num < 1 || hero_num > SQUAD_SIZE) {
-    GAME_MESSAGE("Invalid hero number!");
-    State::self_review();
-    break;
-  }
-  
-  if (PLAYER.get_squad(hero_num) == nullptr) {
-    GAME_MESSAGE("No hero at position ");
-    State::self_review();
-    break;
-  }
-  
-  Hero* hero_to_remove = PLAYER.get_squad(hero_num);
-  
-  std::cout << "\n==================================\n";
-  std::cout << "Hero to remove:                  =\n";
-  std::cout << "==================================\n";
-  hero_to_remove->print(0);
-  std::cout << "==================================\n";
-  std::cout << "Press 'y' to confirm removal     =\n";
-  std::cout << "=    Press any key to cancel     =\n";
-  std::cout << "==================================\n";
-  
-  char confirm = State::cin();
-  
-  if (confirm == 'y' || confirm == 'Y') {
+      char number_char = State::cin();
 
-    Hero* removed_hero = PLAYER.remove(hero_num);
-    
-    if (removed_hero != nullptr) {
-      delete removed_hero;
+      if (number_char < '1' || number_char > '9') {
+        GAME_MESSAGE("Invalid input - Enter number !");
+        State::self_review();
+        break;
+      }
+
+      int hero_num = number_char - '0';
+
+      if (hero_num < 1 || hero_num > SQUAD_SIZE) {
+        GAME_MESSAGE("Invalid hero number!");
+        State::self_review();
+        break;
+      }
+
+      if (PLAYER.get_squad(hero_num) == nullptr) {
+        GAME_MESSAGE("No hero at position ");
+        State::self_review();
+        break;
+      }
+
+      Hero* hero_to_remove = PLAYER.get_squad(hero_num);
+
+      std::cout << "\n==================================\n";
+      std::cout << "Hero to remove:                  =\n";
+      std::cout << "==================================\n";
+      hero_to_remove->print(0);
+      std::cout << "==================================\n";
+      std::cout << "Press 'y' to confirm removal     =\n";
+      std::cout << "=    Press any key to cancel     =\n";
+      std::cout << "==================================\n";
+
+      char confirm = State::cin();
+
+      if (confirm == 'y' || confirm == 'Y') {
       
-      std::cout << "\n==================================\n"
-                << "Hero removed from position =======\n"
-                << "==================================\n";
-      system("sleep 1");
-    } else {
-      GAME_MESSAGE("Failed to remove hero!");
+        Hero* removed_hero = PLAYER.remove(hero_num);
+
+        if (removed_hero != nullptr) {
+          delete removed_hero;
+
+          std::cout << "\n==================================\n"
+                    << "Hero removed from position =======\n"
+                    << "==================================\n";
+          system("sleep 1");
+        } else {
+          GAME_MESSAGE("Failed to remove hero!");
+          State::self_review();
+          break;
+        }
+      } else {
+        system("sleep 1");
+      }
+
       State::self_review();
       break;
-    }
-  } else {
-    system("sleep 1");
-  }
-  
-  State::self_review();
-  break;
-  }
+      }
     
     default:{
       SPACE
-      State::menu();
+      return;
       break;}
   }
 };
 
-
 bool Stroge_flag = 1;
 
 void State::shop() {
+  SETUP_BASE_COLOR
   static std::vector<Hero*> shop_heroes;
   
-  
   if (Stroge_flag) {
-
+    for (auto hero : shop_heroes) {
+      delete hero;
+    }
+    shop_heroes.clear();
+    
     for (int i = 0; i < LENGHT_OF_STORE_CHOICE; i++) {
       Hero* new_hero = new Hero();
       shop_heroes.push_back(new_hero);
     }
-
+    
     Stroge_flag = 0;
   }
   
@@ -302,7 +311,6 @@ void State::shop() {
   for (size_t i = 0; i < shop_heroes.size(); i++) {
     std::cout << "\n[" << (i + 1) << "] " + std::to_string((shop_heroes[i]->get_level()) * BASE_HER0_PRICE)+"$\n";
     shop_heroes[i]->print(0);
-
   }
   
   std::cout << "==================================\n";
@@ -328,14 +336,18 @@ void State::shop() {
         GAME_MESSAGE("Invalid input! Press 1-4");
         State::shop();
         break;
-    }
+      }
 
       int hero_index = number_char - '0';
       
       if (hero_index < 1 || hero_index > LENGHT_OF_STORE_CHOICE) {
-        
         GAME_MESSAGE("Invalid selection!");
-
+        State::shop();
+        break;
+      }
+      
+      if (hero_index - 1 >= static_cast<int>(shop_heroes.size())) {
+        GAME_MESSAGE("Hero not found!");
         State::shop();
         break;
       }
@@ -343,19 +355,14 @@ void State::shop() {
       Hero* selected_hero = shop_heroes[hero_index - 1];
       int hero_price = selected_hero->get_level() * BASE_HER0_PRICE;
       
-
       if (PLAYER.get_gold() < hero_price) {
-        
         GAME_MESSAGE("Not enough gold!");
-
         State::shop();
         break;
       }
       
       if (PLAYER.free_pos() == 0) {
-
         GAME_MESSAGE("Squad is full (4/4)!");
-
         State::shop();
         break;
       }
@@ -376,17 +383,18 @@ void State::shop() {
       break;
     }
       
-    case 's':{
+    case 's': {
       if (PLAYER.get_gold() >= SWAP_PRICE) {
         PLAYER.gold_m(SWAP_PRICE);
         
-        for (auto hero : shop_heroes) {delete hero;}
+        for (auto hero : shop_heroes) {
+          delete hero;
+        }
         shop_heroes.clear();
         
         Stroge_flag = 1;
         
         SPACE
-
         State::shop();
       } else {
         ERROR_COLOR
@@ -396,7 +404,8 @@ void State::shop() {
         SPACE
         State::shop();
       }
-      break;}
+      break;
+    }
     
     case 'i': {
       char number_char = State::cin();
@@ -411,6 +420,12 @@ void State::shop() {
       
       if (hero_index < 1 || hero_index > LENGHT_OF_STORE_CHOICE) {
         GAME_MESSAGE("Invalid hero number!");
+        State::shop();
+        break;
+      }
+      
+      if (hero_index - 1 >= static_cast<int>(shop_heroes.size())) {
+        GAME_MESSAGE("Hero not found!");
         State::shop();
         break;
       }
@@ -445,7 +460,8 @@ void State::shop() {
         PLAYER.gold_m(hero_price);
         shop_heroes.erase(shop_heroes.begin() + (hero_index - 1));
         PLAYER.set(selected_hero);
-        shop_heroes.push_back(new Hero());
+        Hero* new_hero = new Hero();
+        shop_heroes.push_back(new_hero);
         
         SPACE
         std::cout << "=        Hero purchased!         =\n";
@@ -457,12 +473,11 @@ void State::shop() {
       break;
     }
       
-    default:{
-
+    default: {
       SPACE
-
-      State::menu();
-      break;}
+      return;
+      break;
+    }
   }
 };
 
@@ -486,72 +501,89 @@ void State::start_skrin(){
   State::menu();
 };
 
-void State::menu(){
-  char input;
-  std::cout<<
-    "===============================(x)"<<"\n"
-  <<"Shope            (1)   ==========="<<"\n"
-  <<"Select a quest   (2)   ==========="<<"\n"
-  <<"my squad         (3)   ==========="<<"\n"
-  <<"(1/2/3)                ==========="<<"\n"
-  <<"=================================="<<"\n";
 
-input = State::cin();
+void State::menu() {
+  while (true) {
+    if (PLAYER.get_gold() < HEAL_PRICE) {
+      for(int i = 1; i <= SQUAD_SIZE; i++) {
+        Hero* hero = PLAYER.get_squad(i);
+        if (hero != nullptr && hero->get_curent_hp() <= 0) {
+          PLAYER.remove(i);
+        }
+      }
+    }
 
-  SPACE
+    if(State::check_game_over()){
+      game_over_screen();
+    }
 
-  switch (input)
-  {
-  case '1':
-    State::shop();
-    break;
 
-  case '2':
-    State::quest_selection();
-    break;
+    SETUP_BASE_COLOR;
+    std::cout <<
+      "===============================(x)" << "\n"
+      << "Shope            (1)   ===========" << "\n"
+      << "Select a quest   (2)   ===========" << "\n"
+      << "my squad         (3)   ===========" << "\n"
+      << "(1/2/3)                ===========" << "\n"
+      << "==================================" << "\n";
 
-  case '3':
-    State::self_review();
-    break;
+    char input = State::cin();
+    SPACE;
 
-  case 'x':
-    SAD
-    std::cout
-      <<"=================================="<<"\n"
-      <<"=======      ∵▛ ^^ ▜∵      ======="<<"\n"
-      <<"==== -Bye plaer,i'll miss you ===="<<"\n";
-    ANCOLORING
-    SPACE
-    break;
-
-  default:
-    ERROR_COLOR
-    State::menu();
-    break;
+    switch (input) {
+      case '1': {
+        shop();
+        break;
+      }
+        
+      case '2': {
+        quest_selection();
+        break;
+      }
+        
+      case '3': {
+        self_review();
+        break;
+      }
+        
+      case 'x': {
+        SAD;
+        std::cout
+          << "==================================" << "\n"
+          << "=======      ∵▛ ^^ ▜∵      =======" << "\n"
+          << "==== -Bye plaer,i'll miss you ====" << "\n";
+        ANCOLORING;
+        SPACE;
+        return;
+      }
+        
+      default: {
+        ERROR_COLOR;
+        std::cout << "===== Invalid choice! =====\n";
+        SETUP_BASE_COLOR;
+        system("sleep 1");
+        SPACE;
+        break;
+      }
+    }
   }
 
-  SETUP_BASE_COLOR
-};
-
-
-
+}
 
 bool State::check_game_over() {
-    bool has_living_heroes = false;
-    bool can_buy_new = false;
-    
-    for (int i = 1; i <= SQUAD_SIZE; i++) {
-        Hero* hero = PLAYER.get_squad(i);
-        if (hero != nullptr && hero->get_curent_hp() > 0) {
-            has_living_heroes = true;
-        }
-    }
-    
-    if (PLAYER.get_gold() >= BASE_HER0_PRICE) {
-        can_buy_new = true;
-    }
-    
-    return !has_living_heroes && !can_buy_new;
+  bool have_hero = false;
+  bool can_buy_new = false;
+  for(int i = 0; i < SQUAD_SIZE; i++){
+    if(PLAYER.get_squad(i) != nullptr ) {have_hero = true;}
+  }
+  if (PLAYER.get_gold() >= HEAL_PRICE) {
+    have_hero = true;
+  }
+  if (PLAYER.get_gold() >= BASE_HER0_PRICE) {
+    can_buy_new = true;
+  }
+  
+  return !have_hero && !can_buy_new;
 }
 
 void State::game_over_screen() {
@@ -590,10 +622,6 @@ void State::final_victory() {
     exit(0);
 }
 
-void State::update_shop_after_quest() {
-  Stroge_flag = 1;
-}
-
 void State::start_quest(QuestType type) {
     QuestConfigs configs;
     const QuestConfig& config = configs.get_config(static_cast<int>(type));
@@ -614,166 +642,155 @@ void State::start_quest(QuestType type) {
     SETUP_BASE_COLOR
     //                                                 создание и запуск подземелья
     QuestDungeon dungeon(type);
-    std::string result = dungeon.run();
+    char result = dungeon.run();
     
     //                                                 обработка награды
     process_quest_reward(type, result);
 }
 
-void State::process_quest_reward(QuestType type, std::string result) {
-    QuestConfigs configs;
-    const QuestConfig& config = configs.get_config(static_cast<int>(type));
-    
-    SETUP_BASE_COLOR;
-    std::cout << "\n==================================\n";
-    std::cout << "QUEST COMPLETE!\n";
-    
-    if (result == "победа") {
-        //                                                 полная награда за победу
-        int reward = config.full_gold_reward;
-        PLAYER.gold_p(reward);
-        QuestConfigs::mark_quest_completed();
-        
-        std::cout << "Full reward: " << reward << " gold\n";
-        
-        //                                                 проверка финальной победы
-        if (config.is_final_boss) {
-            final_victory();
-            return;
-        }
-        
-    } else if (result == "отступил") {
-        //                                                 частичная награда при отступлении
-        int reward = config.full_gold_reward * config.partial_gold_mult / 100;
-        PLAYER.gold_p(reward);
-        std::cout << "Partial reward: " << reward << " gold\n";
-        
-    } else { // поражение
-        std::cout << "No reward - defeat!\n";
+void State::process_quest_reward(QuestType type, char result) {
+  QuestConfigs configs;
+  const QuestConfig& config = configs.get_config(static_cast<int>(type));
+  
+  SETUP_BASE_COLOR;
+  std::cout << "\n==================================\n";
+  std::cout << "===       QUEST COMPLETE!      ===\n";
+  
+  switch(result) {    
+    case 'w': {
+      int reward = config.full_gold_reward;
+      PLAYER.gold_p(reward);
+      QuestConfigs::mark_quest_completed(); 
+
+      std::cout << "Full reward: " << reward << " gold\n";
+      
+      if (config.is_final_boss) {
+        final_victory();
+        return;
+      }
+      break;
     }
     
-    //                                                 обновление магазина
-    update_shop_after_quest();
+    case 'g': {
+      int reward = config.full_gold_reward * config.partial_gold_mult / 100;
+      PLAYER.gold_p(reward);
+      std::cout << "Partial reward: " << reward << " gold\n";
+      break;
+    }
     
-    //                                                 возврат в меню
-    std::cout << "Press any key to continue...\n";
-    std::cout << "==================================\n";
-    State::cin();
-    State::menu();
+    default: {
+      std::cout << "No reward - defeat!\n";
+      break;
+    }
+  }
+  Stroge_flag = 1;
+  
+  std::cout << "Press any key to continue...\n";
+  std::cout << "==================================\n";
+  State::cin();
+  return;
 }
 
 void State::quest_selection() {
-    //                                                 проверка поражения
-    if (check_game_over()) {
-        game_over_screen();
-        return;
-    }
+  //                                                 проверка поражения
+  if (check_game_over()) {
+    game_over_screen();
+    return;
+  }
+  
+  //                                                 проверка победы
+  if (check_victory()) {
+    final_victory();
+    return;
+  }
+  
+  SETUP_BASE_COLOR;
+  
+  //                                                 заголовок меню квестов
+  std::cout << "==================================\n";
+  std::cout << "===        QUESTS              ===\n";
+  
+  //                                                 информация о прогрессе
+  std::string progress = "Completed: " + 
+                        std::to_string(QuestConfigs::get_completed_count()) + " ";
+  progress.resize(OUTPUT_WIDTH, '=');
+  std::cout << progress << "\n";
+  
+  std::cout << "==================================\n\n";
+  
+  QuestConfigs configs;
+  int available_count = 0;
+  
+  for (int i = 0; i < configs.get_quest_count(); i++) {
+    const QuestConfig& quest = configs.get_config(i);
+    bool is_available = configs.is_quest_available(i);
     
-    //                                                 проверка победы
-    if (check_victory()) {
-        final_victory();
-        return;
-    }
+    std::string line;
     
-    SETUP_BASE_COLOR;
-    
-    //                                                 заголовок меню квестов
-    std::cout << "==================================\n";
-    std::cout << "===        QUESTS              ===\n";
-    
-    //                                                 информация о прогрессе
-    std::string progress = "Completed: " + 
-                          std::to_string(QuestConfigs::get_completed_count()) + " ";
-    progress.resize(OUTPUT_WIDTH, '=');
-    std::cout << progress << "\n";
-    
-    std::cout << "==================================\n\n";
-    
-    //                                                 автоматическое заполнение меню из конфигов
-    QuestConfigs configs;
-    int available_count = 0;
-    
-    for (int i = 0; i < configs.get_quest_count(); i++) {
-        const QuestConfig& quest = configs.get_config(i);
-        bool is_available = configs.is_quest_available(i);
-        
-        //                                                 формирование строки квеста
-        std::string line;
-        
-        //                                                 маркер доступности: ▶ для доступных, ▷ для заблокированных
-        if (is_available) {
-            line = "▶ [" + std::to_string(available_count + 1) + "] ";
-            available_count++;
-        } else {
-            line = "▷ [ ] ";
-        }
-        
-        //                                                 основная информация о квесте
-        line += quest.name + " - ";
-        line += std::to_string(quest.room_count) + " rooms, ";
-        line += std::to_string(quest.full_gold_reward) + "g";
-        
-        //                                                 дополнительная информация для заблокированных квестов
-        if (!is_available) {
-            line += " (need " + std::to_string(quest.unlock_requirement) + 
-                   " completed)";
-        }
-        
-        //                                                 маркер финального квеста
-        if (quest.is_final_boss) {
-            line += " [FINAL]";
-        }
-        
-        //                                                 выравнивание строки
-        line += " ";
-        if (line.length() < OUTPUT_WIDTH) {
-            line.resize(OUTPUT_WIDTH, '=');
-        } else {
-            line = line.substr(0, OUTPUT_WIDTH - 3) + "...";
-        }
-        
-        std::cout << line << "\n";
-    }
-    
-    //                                                 разделитель и инструкции
-    std::cout << "\n==================================\n";
-    
-    if (available_count > 0) {
-        std::cout << "Choose quest (1-" << available_count << ")\n";
+    if (is_available) {
+    line = "▶ [" + std::to_string(available_count + 1) + "] ";
+    available_count++;
     } else {
-        std::cout << "No quests available!\n";
+    line = "▷ [ ] ";
     }
     
-    std::cout << "Press 'm' to return to menu\n";
-    std::cout << "==================================\n";
+    line += quest.name + " - ";
+    line += std::to_string(quest.room_count) + " rooms, ";
+    line += std::to_string(quest.full_gold_reward) + "g";
     
-    //                                                 обработка выбора игрока
-    char choice = State::cin();
-    
-    //                                                 возврат в главное меню
-    if (choice == 'm' || choice == 'M') {
-        State::menu();
-        return;
+    if (!is_available) {
+    line += " (need " + std::to_string(quest.unlock_requirement) + 
+    " completed)";
     }
     
-    //                                                 выбор номера квеста
-    if (choice >= '1' && choice <= '9') {
-        int quest_index = choice - '1';
-        
-        //                                                 поиск выбранного доступного квеста
-        int available_index = 0;
-        for (int i = 0; i < configs.get_quest_count(); i++) {
-            if (configs.is_quest_available(i)) {
-                if (available_index == quest_index) {
-                    start_quest(static_cast<QuestType>(i));
-                    return;
-                }
-                available_index++;
-            }
+    if (quest.is_final_boss) {
+    line += " [FINAL]";
+    }
+    
+    line += " ";
+    if (line.length() < OUTPUT_WIDTH) {
+    line.resize(OUTPUT_WIDTH, '=');
+    } else {
+    line = line.substr(0, OUTPUT_WIDTH - 3) + "...";
+    }
+    
+    std::cout << line << "\n";
+  }
+  
+  std::cout << "\n==================================\n";
+  
+  if (available_count > 0) {
+    std::cout << "Choose quest (1-" << available_count << ")\n";
+  } else {
+    std::cout << "No quests available!\n";
+  }
+  
+  std::cout << "Press 'm' to return to menu\n";
+  std::cout << "==================================\n";
+  
+  char choice = State::cin();
+  
+  if (choice == 'm' || choice == 'M') {
+    SPACE
+    return;
+  }
+  
+  if (choice >= '1' && choice <= '9') {
+    int quest_index = choice - '1';
+    
+    int available_index = 0;
+    for (int i = 0; i < configs.get_quest_count(); i++) {
+      if (configs.is_quest_available(i)) {
+        if (available_index == quest_index) {
+          start_quest(static_cast<QuestType>(i));
+          return;
         }
+        available_index++;
+      }
     }
-    
-    //                                                 неверный ввод - повтор меню
-    GAME_MESSAGE("Invalid choice !");
-    State::quest_selection();
+  }
+  
+  GAME_MESSAGE("Invalid choice !");
+  SPACE
+  State::quest_selection();
 }

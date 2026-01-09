@@ -4,7 +4,6 @@
 #include"room_generator.h"
 #include <iostream>
 
-// Инициализация статической переменной
 int QuestConfigs::quests_completed = 0;
 
 QuestConfigs::QuestConfigs() {

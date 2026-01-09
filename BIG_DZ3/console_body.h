@@ -86,18 +86,14 @@ namespace State{
   void start_quest(QuestType type);
   
   //                                                 process_quest_reward - обработка награды после квеста
-  void process_quest_reward(QuestType type, std::string result);
+  void process_quest_reward(QuestType type, char esult);
   
   //                                                 check_game_over - проверка условий поражения
   bool check_game_over();
   
-  //                                                 final_victory - экран финальной победы
   void final_victory();
   
-  //                                                 update_shop_after_quest - обновление магазина
-  void update_shop_after_quest();
-  
-  //                                                 check_victory - проверка победы (босс убит)
+  //                                                 проверка убит ли босс 
   bool check_victory();  
 
   void game_over_screen();

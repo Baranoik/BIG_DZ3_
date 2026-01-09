@@ -1,116 +1,116 @@
 #include "enemy_config.h"
 
-//                                                 конструктор конфигуратора
 EnemyConfigs::EnemyConfigs() {
-  //                                                 инициализация конфигов всех типов врагов
   
-  //                                                 крыса - половина стат героя 1 уровня
+  //                                                 крыса
   configs.push_back({
-    {22, 0, 0, 5.0},          // BaseStats: armor, hp, mana, damage
-    "Giant Rat",            // name
-    "Large rodent. Weak but numerous.", // description
-    0.5,                    // difficulty (половина от уровня 1)
-    false                   // is_boss
+    {7, 0, 0, 5},                                     // BaseStats: armor, hp, mana, damage
+    "Rat",                                            // name
+    "Large rodent. Weak but numerous.",               // description
+    0.0,                                              // difficulty
+    false                                             // is_boss
+
   });
   
-  //                                                 волк - как герой 1 уровня
+  //                                                 волк
   configs.push_back({
-    {45, 0, 1, 8.0},          // BaseStats
-    "Dire Wolf",            // name
-    "Large canine. Fast and aggressive.", // description
-    1.0,                    // difficulty (уровень 1)
-    false                   // is_boss
+    {20, 0, 1, 8.0},
+    "Dire Wolf",
+    "Large canine. Fast and aggressive.",
+    1.0,
+    false
   });
   
-  //                                                 зомби - как герой 2 уровня
+  //                                                 зомби
   configs.push_back({
-    {50, 0, 2, 12.0},         // BaseStats
-    "Zombie",               // name
-    "Reanimated corpse. Slow but resilient.", // description
-    2.0,                    // difficulty (уровень 2)
-    false                   // is_boss
+    {30, 0, 2, 12.0},
+    "Zombie",
+    "Reanimated corpse. Slow but resilient.",
+    2.0,
+    false
   });
   
-  //                                                 скелет - как герой 3 уровня
+  //                                                 скелет
   configs.push_back({
-    {55, 0, 3, 15.0},         // BaseStats
-    "Skeleton Warrior",     // name
-    "Animated bones. Fragile but precise.", // description
-    3.0,                    // difficulty (уровень 3)
-    false                   // is_boss
+    {40, 0, 3, 15.0},
+    "Skeleton Warrior",
+    "Animated bones. Fragile but precise.",
+    3.0,
+    false
   });
   
-  //                                                 гоблин - как герой 4 уровня(пока без магии)
+  //                                                 гоблин
   configs.push_back({
-    {40, 20, 1, 18.0},        // BaseStats
-    "Goblin Shaman",        // name
-    "Small humanoid. Uses weak magic.", // description
-    4.0,                    // difficulty (уровень 4)
-    false                   // is_boss
+    {40, 20, 1, 18.0},
+    "Goblin Shaman",
+    "Small humanoid. Uses weak magic.",
+    4.0,
+    false
   });
   
-  //                                                 паук - как герой 5 уровня
+  //                                                 паук
   configs.push_back({
-    {65, 0, 3, 25.0},         // BaseStats
-    "Giant Spider",         // name
-    "Large arachnid. Venomous and fast.", // description
-    5.0,                    // difficulty (уровень 5)
-    false                   // is_boss
+    {65, 0, 3, 25.0},
+    "Giant Spider",
+    "Large arachnid. Venomous and fast.",
+    5.0,
+    false
   });
   
-  //                                                 культист - как герой 6 уровня
+  //                                                 культист
   configs.push_back({
-    {55, 50, 1, 22.0},        // BaseStats
-    "Dark Cultist",         // name
-    "Worshipper of dark powers. Casts curses.", // description
-    6.0,                    // difficulty (уровень 6)
-    false                   // is_boss
+    {55, 50, 1, 22.0},
+    "Dark Cultist",
+    "Worshipper of dark powers. Casts curses.",
+    6.0,
+    false
   });
   
-  //                                                 жрец - как герой 7 уровня
+  //                                                 жрец
   configs.push_back({
-    {70, 60, 2, 20.0},        // BaseStats
-    "Necromancer Priest",   // name
-    "Corrupted cleric. Raises undead.", // description
-    7.0,                    // difficulty (уровень 7)
-    false                   // is_boss
+    {70, 60, 2, 20.0},
+    "Necromancer Priest",
+    "Corrupted cleric. Raises undead.",
+    7.0,
+    false
   });
   
-  //                                                 драконорожденный - как герой 8 уровня
+  //                                                 драконорожденный
   configs.push_back({
-    {90, 30, 5, 35.0},        // BaseStats
-    "Dragonborn Warrior",   // name
-    "Half-dragon humanoid. Tough and strong.", // description
-    8.0,                    // difficulty (уровень 8)
-    false                   // is_boss
+    {90, 30, 5, 35.0},
+    "Dragonborn Warrior",
+    "Half-dragon humanoid. Tough and strong.",
+    8.0,
+    false
   });
   
-  //                                                 виверна - как герой 9 уровня
+  //                                                 виверна
   configs.push_back({
-    {75, 0, 3, 40.0},         // BaseStats
-    "Wyvern",               // name
-    "Winged serpent. Aerial predator.", // description
-    9.0,                    // difficulty (уровень 9)
-    false                   // is_boss
+    {75, 0, 3, 40.0},
+    "Wyvern",
+    "Winged serpent. Aerial predator.",
+    9.0,
+    false
   });
   
-  //                                                 дракон-босс - сильнее 4 героев 4 уровня
+  //                                                 дракон-босс
   configs.push_back({
-    {300, 100, 10, 25.0},     // BaseStats
-    "Ancient Dragon",       // name
-    "Elder dragon. Breathes fire and crushes all.", // description
-    10.0,                   // difficulty (уровень 10)
-    true                    // is_boss (босс!)
-  });  
+    {300, 100, 10, 25.0},
+    "Ancient Dragon",
+    "Elder dragon. Breathes fire and crushes all.",
+    10.0,
+    true
+  });
+  
+  //                                                 каменный титан
   configs.push_back({
-    {400, 50, 5, 40.0},       // BaseStats
-    "Stone Titan",         // name
-    "Giant elemental. Smashes everything.", // description
-    13.0,                  // difficulty
-    true                   // is_boss
+    {400, 50, 5, 40.0},
+    "Stone Titan",
+    "Giant elemental. Smashes everything.",
+    13.0,
+    true
   });
 }
-
 //                                                 получение конфига по индексу типа
 const EnemyStats& EnemyConfigs::getStats(int enemyIndex) const {
   if (enemyIndex >= 0 && enemyIndex < static_cast<int>(configs.size())) {
