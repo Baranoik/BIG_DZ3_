@@ -118,6 +118,8 @@ class Entity{
 //                                                 !! и в боевке как скил какойнибудь (или вторую фазу)
   void pure_heal();
 
+  void mana_restor(){curent_mana = max_mana;}
+
   void take_damage(int damage) { 
     curent_hp = curent_hp - damage;
     if (curent_hp < 0) {

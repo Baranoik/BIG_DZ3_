@@ -64,6 +64,5 @@ bool QuestConfigs::is_quest_available(int quest_type) const {
     
     const QuestConfig& config = configs[quest_type];
     
-    return config.is_available && 
-           (quests_completed >= config.unlock_requirement);
+    return (config.is_available || quests_completed >= config.unlock_requirement);
 }

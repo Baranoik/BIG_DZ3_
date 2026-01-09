@@ -46,7 +46,7 @@
 #define TREASURE_ROOM_CANSE 15
 #define BATTLE_ROOM_CANSE 75
 
-#define POTUZNOST 1
+#define POTUZNOST 2
 //                                                 =============================================
 
 #define DEFENSE_MULTIPLIER 1.5

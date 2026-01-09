@@ -347,7 +347,7 @@ void State::shop() {
       }
       
       if (hero_index - 1 >= static_cast<int>(shop_heroes.size())) {
-        GAME_MESSAGE("Hero not found!");
+        GAME_MESSAGE("Hero not found !");
         State::shop();
         break;
       }
@@ -425,7 +425,7 @@ void State::shop() {
       }
       
       if (hero_index - 1 >= static_cast<int>(shop_heroes.size())) {
-        GAME_MESSAGE("Hero not found!");
+        GAME_MESSAGE("Hero not found !");
         State::shop();
         break;
       }
@@ -776,13 +776,19 @@ void State::quest_selection() {
       if (configs.is_quest_available(i)) {
         if (available_index == quest_index) {
           start_quest(static_cast<QuestType>(i));
+          for(int i = 1; i < SQUAD_SIZE; i ++){
+            int give_lv = 1;
+            if (PLAYER.get_squad(i) != nullptr){
+              PLAYER.get_squad(i)->mana_restor();
+              if (i == give_lv){
+                if (PLAYER.get_squad(i)->get_curent_hp() > 0){PLAYER.get_squad(i)->lv_up(0);}
+                else{give_lv + 1;}
+              }
+            }
+          }
           return;
         }
-        else{
-          GAME_MESSAGE("Invalid choice !");
-          SPACE
-          State::quest_selection();
-        }
+
         available_index++;
       }
     }

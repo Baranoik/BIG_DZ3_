@@ -139,7 +139,7 @@ void show_room_banner(int room_type, const std::string& description, double tota
   std::cout << "\n==================================\n";
   
   if (is_boss_room) {
-    GAME_MESSAGE("!!! BOSS BATTLE !!!");
+    GAME_MESSAGE("!!! BOSS  BATTLE !!!");
     return;
   }
   
@@ -198,11 +198,6 @@ Room RoomGenerator::generate_room(int room_type, int avg_level) {
     }
     room.gold_reward = 0;
     
-    if (is_boss_room) {
-      const EnemyStats& boss_stats = Enemy::get_enemy_stats(room.enemies[0]);
-      GAME_MESSAGE("!!! BOSS BATLE !!!");
-    } 
-    
     std::vector<Enemy*> battle_enemies;
     for (EnemyType enemy_type : room.enemies) {
       battle_enemies.push_back(new Enemy(enemy_type));
@@ -219,7 +214,7 @@ Room RoomGenerator::generate_room(int room_type, int avg_level) {
     room.total_difficulty = 0.0;
   }
 
-  if (room.has_treasure || is_boss_room) {
+  if (room.has_treasure ) {
     std::uniform_int_distribution<> gold_dist(config.min_gold, config.max_gold);
     room.gold_reward = gold_dist(generator_gen);
     
@@ -227,11 +222,8 @@ Room RoomGenerator::generate_room(int room_type, int avg_level) {
       room.gold_reward = static_cast<int>(room.gold_reward * avg_level * config.gold_multiplier);
     }
     
-    if (is_boss_room) {
-      GAME_MESSAGE("! BOSS  FALLEN !");
-    } else {
-      std::cout << "Found " << room.gold_reward << " gold!\n";
-    }
+    std::cout << "Found " << room.gold_reward << " gold!\n";
+
     std::cout << "==================================\n";
     system("sleep 1");
   } 
