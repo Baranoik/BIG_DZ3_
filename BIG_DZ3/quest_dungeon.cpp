@@ -42,32 +42,59 @@ bool QuestDungeon::check_battle_defeat() const {
 }
 
 char QuestDungeon::run() {
-  for (int i = 0; i < config.room_count; i++) {
-    if (config.is_final_boss && i == config.room_count - 1) {
-      Room boss_room = RoomGenerator::generate_room(BOSS_ROOM, avg_level);
-      rooms.push_back(boss_room);
-    } else {
-      Room room = RoomGenerator::generate_random_room(avg_level);
-      rooms.push_back(room);
-    }
+  if (check_battle_defeat()) {
+    GAME_MESSAGE("No living heroes !");
+    return 'l';
   }
   
-  for (current_room = 0; current_room < rooms.size(); current_room++) {
-    Room& room = rooms[current_room];
+  for (int room_num = 0; room_num < config.room_count; room_num++) {
+    
+    bool is_last = (room_num == config.room_count - 1);
+    Room room;
+    
+    if (config.is_final_boss && is_last) {
+      room = RoomGenerator::generate_room(BOSS_ROOM, avg_level);
+    } else {
+      room = RoomGenerator::generate_random_room(avg_level);
+    }
     
     if (check_battle_defeat()) {
       return 'l';
-      break;
     }
     
-    if (current_room < rooms.size() - 1) {
-      if (offer_retreat()) {
-        return 'g';
-        break;
+    if (!is_last) {
+      SPACE
+      std::cout << "==================================\n";
+      std::cout << "Continue (c) or Retreat (r)?\n";
+      std::cout << "==================================\n";
+      
+      while (true) {
+        char choice = State::cin();
+        
+        if (choice == 'c' || choice == 'C') {
+          break;
+        }
+        else if (choice == 'r' || choice == 'R') {
+
+          if (check_battle_defeat()) {
+            GAME_MESSAGE("Cannot retreat - all dead!");
+            return 'l';
+          }
+          GAME_MESSAGE("Retreating ...");
+          return 'g';
+        }
+        else {
+          GAME_MESSAGE("Press 'c' or 'r' !");
+        }
       }
     }
   }
   
-  GAME_MESSAGE("Dungeon cleared!");
-  return 'w';
+  if (!check_battle_defeat()) {
+    GAME_MESSAGE("Dungeon cleared!");
+    return 'w';
+  } else {
+    GAME_MESSAGE("Failed at the end!");
+    return 'l';
+  }
 }
